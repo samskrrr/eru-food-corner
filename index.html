@@ -460,6 +460,7 @@
     .collage-card:nth-child(4):hover {
       transform: translateY(14px);
     }
+    .collage-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .collage-art {
       height: 118px;
       border-radius: 12px;
@@ -1533,7 +1534,6 @@
           <div>
             <strong>Price List Coming Soon:</strong> Prices are currently set to <em>Price on request</em>. You can still build your full cart and send it on WhatsApp for instant confirmation.
           </div>
-          <button type="button" class="btn btn-outline btn-sm" id="openPriceModalTop">Add / Edit Prices</button>
         </div>
 
         <div class="menu-controls">
@@ -1615,7 +1615,7 @@
             <div class="step-num">1</div>
             <div>
               <h4>Browse &amp; Pick Sizes</h4>
-              <p>Choose healthy rice bowls, soups, sides, or chilled drinks (350ml, 500ml, 1L, or bundle packs).</p>
+              <p>Choose healthy rice bowls, soups, sides, or chilled drinks (250ml, 500ml, 1L, or bundle packs).</p>
             </div>
           </div>
           <div class="step-item">
@@ -1734,7 +1734,6 @@
 
       <div class="footer-bottom">
         <span>&copy; <span id="yearNow"></span> Eru Food Corner. All rights reserved.</span>
-        <button type="button" class="owner-link" id="openPriceModalFooter">Owner: Set / Preview Prices</button>
       </div>
     </div>
   </footer>
@@ -1859,24 +1858,79 @@
 
     /* QUICK PRICE LIST: Replace `null` with your Naira price (e.g. 3500) */
     const OWNER_PRICES = {
-      "rice-plantain-chicken": { "Regular Bowl": null, "Large Bowl": null },
-      "veg-coconut-rice": { "Regular Bowl": null, "Large Bowl": null },
-      "ofada-rice": { "Regular Bowl": null, "Large Bowl": null },
-      "afang-soup": { "Single Bowl": null, "1 Litre Bowl": null, "2 Litre Bowl": null },
-      "efo-riro": { "Single Bowl": null, "1 Litre Bowl": null, "2 Litre Bowl": null },
-      "okra-soup": { "Single Bowl": null, "1 Litre Bowl": null, "2 Litre Bowl": null },
-      "yogurt-granola-bowl": { "Standard Bowl": null, "Large Bowl": null },
-      "garden-salad": { "Single Pack": null, "Large Pack": null },
-      "plantain-moimoi": { "Plantain Side": null, "Moi-Moi Wrap": null, "Plantain + Moi-Moi": null },
-      "tigernut-drink": { "350ml Bottle": null, "500ml Bottle": null, "1 Litre Bottle": null },
-      "zobo-drink": { "350ml Bottle": null, "500ml Bottle": null, "1 Litre Bottle": null },
-      "creamy-yogurt": { "350ml Bottle": null, "500ml Bottle": null, "1 Litre Bottle": null },
-      "fresh-juice": { "Watermelon (500ml)": null, "Pineapple (500ml)": null, "Mixed Fruit (500ml)": null, "1 Litre Bottle": null },
-      "fruit-smoothie": { "Berry-Banana (500ml)": null, "Mango-Pineapple (500ml)": null, "Green Glow (500ml)": null },
-      "lunch-combo": { "Meal + 350ml Drink": null, "Meal + 500ml Drink": null },
-      "drink-sampler": { "4 × 350ml Pack": null, "4 × 500ml Pack": null },
-      "weekly-plan": { "5 Weekday Lunches": null, "5 Lunches + 5 Drinks": null }
-    };
+  "rice-plantain-chicken": {
+    "Regular Bowl": null,
+    "Large Bowl": null
+  },
+  "veg-coconut-rice": {
+    "Regular Bowl": null,
+    "Large Bowl": null
+  },
+  "ofada-rice": {
+    "Regular Bowl": null,
+    "Large Bowl": null
+  },
+  "afang-soup": {
+    "Single Bowl": null,
+    "1 Litre Bowl": null,
+    "2 Litre Bowl": null
+  },
+  "efo-riro": {
+    "Single Bowl": null,
+    "1 Litre Bowl": null,
+    "2 Litre Bowl": null
+  },
+  "okra-soup": {
+    "Single Bowl": null,
+    "1 Litre Bowl": null,
+    "2 Litre Bowl": null
+  },
+  "yogurt-granola-bowl": {
+    "Standard Bowl": null,
+    "Large Bowl": null
+  },
+  "garden-salad": {
+    "Single Pack": null,
+    "Large Pack": null
+  },
+  "plantain-moimoi": {
+    "Plantain Side": null,
+    "Moi-Moi Wrap": null,
+    "Plantain + Moi-Moi": null
+  },
+  "tigernut-drink": {
+    "250ml Bottle": 1500,
+    "500ml Bottle": 3000
+  },
+  "zobo-drink": {
+    "250ml Bottle": 1000,
+    "500ml Bottle": 2000
+  },
+  "creamy-yogurt": {
+    "500ml Bottle": 4500,
+    "1 Litre Bottle": 9000
+  },
+  "fresh-juice": {
+    "Watermelon (500ml)": 3500,
+    "Pineapple (500ml)": 3500,
+    "Mixed Fruit (500ml)": 3500
+  },
+  "fruit-smoothie": {
+    "Berry-Banana (500ml)": 4500,
+    "Mango-Pineapple (500ml)": 4500,
+    "Green Glow (500ml)": 4500
+  },
+  "lunch-combo": {
+    "Meal + 500ml Drink": null
+  },
+  "drink-sampler": {
+    "4 × 500ml Pack": null
+  },
+  "weekly-plan": {
+    "5 Weekday Lunches": null,
+    "5 Lunches + 5 Drinks": null
+  }
+};
 
     const CATEGORIES = [
       "All",
@@ -2004,7 +2058,7 @@
         featured: true,
         desc: "Smooth, creamy cold-pressed tigernut milk with natural sweetness and gentle spice. Shake well before drinking.",
         tags: [{ text: "Dairy-Free", type: "default" }, { text: "Note: Tuber/Nut", type: "allergen" }, { text: "Keep Chilled", type: "chilled" }],
-        variants: ["350ml Bottle", "500ml Bottle", "1 Litre Bottle"],
+        variants: ["250ml Bottle", "500ml Bottle"],
         bg: "linear-gradient(135deg, #f3ebdf, #e6d7c3)",
         art: "tigernut",
         image: "images/tigernut-drink.JPEG"
@@ -2016,7 +2070,7 @@
         featured: true,
         desc: "Refreshing hibiscus infusion steeped with ginger, pineapple, and natural fruit notes. Served ice-cold.",
         tags: [{ text: "Dairy-Free", type: "default" }, { text: "Keep Chilled", type: "chilled" }],
-        variants: ["350ml Bottle", "500ml Bottle", "1 Litre Bottle"],
+        variants: ["250ml Bottle", "500ml Bottle"],
         bg: "linear-gradient(135deg, #f4e2e5, #e8cfd4)",
         art: "zobo",
         image: "images/zobo-drink.JPEG"
@@ -2028,7 +2082,7 @@
         featured: false,
         desc: "Thick, lightly sweetened chilled yogurt crafted for gut health and smooth refreshment.",
         tags: [{ text: "Contains Dairy", type: "allergen" }, { text: "Keep Chilled", type: "chilled" }],
-        variants: ["350ml Bottle", "500ml Bottle", "1 Litre Bottle"],
+        variants: ["500ml Bottle", "1 Litre Bottle"],
         bg: "linear-gradient(135deg, #f4f2ef, #e8e2dd)",
         art: "yogurtDrink",
         image: "images/creamy-yogurt.JPEG"
@@ -2040,7 +2094,7 @@
         featured: true,
         desc: "100% pure cold-pressed fruit juice—no added preservatives or artificial colors. Best enjoyed chilled.",
         tags: [{ text: "No Added Sugar", type: "default" }, { text: "Keep Chilled", type: "chilled" }],
-        variants: ["Watermelon (500ml)", "Pineapple (500ml)", "Mixed Fruit (500ml)", "1 Litre Bottle"],
+        variants: ["Watermelon (500ml)", "Pineapple (500ml)", "Mixed Fruit (500ml)"],
         bg: "linear-gradient(135deg, #fce3e3, #fff1cf)",
         art: "freshJuice",
         image: "images/fresh-juice.JPEG"
@@ -2064,7 +2118,7 @@
         featured: false,
         desc: "One Rice Bowl of choice + fresh side + chilled Tigernut, Zobo, or Fresh Juice bottle in one neat pack.",
         tags: [{ text: "Best Value", type: "default" }],
-        variants: ["Meal + 350ml Drink", "Meal + 500ml Drink"],
+        variants: ["Meal + 500ml Drink"],
         bg: "linear-gradient(135deg, #f7eae6, #e7f2e9)",
         art: "combo",
         image: "images/lunch-combo.JPEG"
@@ -2076,7 +2130,7 @@
         featured: false,
         desc: "Try our favorites together: 1 Tigernut, 1 Zobo, 1 Yogurt, and 1 Fresh Juice or Smoothie bottle.",
         tags: [{ text: "Contains Dairy (Yogurt)", type: "allergen" }, { text: "Keep Chilled", type: "chilled" }],
-        variants: ["4 × 350ml Pack", "4 × 500ml Pack"],
+        variants: ["4 × 500ml Pack"],
         bg: "linear-gradient(135deg, #f5e6e8, #f3ecdf)",
         art: "sampler",
         image: "images/drink-sampler.JPEG"
@@ -2156,28 +2210,59 @@
     }
 
     /* ================= RENDER ================= */
+    /* Hero cards: photos shown in order (top-left, top-right, bottom-left, bottom-right).
+       Change a file name here to use a different photo. If a photo is missing, the illustration stays. */
+    const COLLAGE_PHOTOS = [
+      "rice-plantain-chicken.JPEG",
+      "yogurt-granola-bowl.JPEG",
+      "zobo-drink.JPEG",
+      "afang-soup.JPEG"
+    ];
+
+    function initCollagePhotos() {
+      document.querySelectorAll("#heroCollage .collage-art").forEach((box, i) => {
+        const file = COLLAGE_PHOTOS[i];
+        if (!file) return;
+        const paths = ["images/" + file, file]; // photos in an images folder, or next to index.html
+        const attempt = n => {
+          if (n >= paths.length) return;
+          const t = new Image();
+          t.onload = () => {
+            const img = document.createElement("img");
+            img.src = paths[n];
+            img.alt = box.parentElement.querySelector("h3").textContent;
+            img.loading = "lazy";
+            box.innerHTML = "";
+            box.appendChild(img);
+          };
+          t.onerror = () => attempt(n + 1);
+          t.src = paths[n];
+        };
+        attempt(0);
+      });
+    }
+
     function initHero() {
       document.getElementById("yearNow").textContent = new Date().getFullYear();
       if (STORE_CONFIG.heroBannerImage) {
+        /* Looks for banner.* (any common extension, upper or lower case) in the images folder, then next to index.html */
         const img = document.getElementById("heroBannerPhoto");
-        const exts = ["jpg", "jpeg", "png", "webp"];
-        const tryLoad = (src, tried) => {
+        const base = STORE_CONFIG.heroBannerImage.replace(/^images\//, "").replace(/\.[^.\/]+$/, "");
+        const exts = ["jpg", "JPG", "jpeg", "JPEG", "png", "PNG", "webp", "WEBP"];
+        const paths = [];
+        ["images/", ""].forEach(dir => exts.forEach(e => paths.push(dir + base + "." + e)));
+        const attempt = n => {
+          if (n >= paths.length) return;
           const t = new Image();
           t.onload = () => {
-            img.src = src;
+            img.src = paths[n];
             img.style.display = "block";
             document.getElementById("heroCollage").style.display = "none";
           };
-          t.onerror = () => {
-            const cur = src.split(".").pop().toLowerCase();
-            const done = tried.concat(cur);
-            const next = exts.find(e => !done.includes(e));
-            if (next) tryLoad(src.replace(/\.[^.]+$/, "." + next), done);
-            else if (src.startsWith("images/")) tryLoad(src.slice(7), []);
-          };
-          t.src = src;
+          t.onerror = () => attempt(n + 1);
+          t.src = paths[n];
         };
-        tryLoad(STORE_CONFIG.heroBannerImage, []);
+        attempt(0);
       }
     }
 
@@ -2587,8 +2672,6 @@
       });
       return next;
     }
-    document.getElementById("openPriceModalTop").addEventListener("click", openPriceModal);
-    document.getElementById("openPriceModalFooter").addEventListener("click", openPriceModal);
     document.getElementById("closePriceModal").addEventListener("click", () => priceModal.classList.remove("open"));
     priceModal.addEventListener("click", e => {
       if (e.target === priceModal) priceModal.classList.remove("open");
@@ -2622,6 +2705,7 @@
 
     // Boot
     initHero();
+    initCollagePhotos();
     renderFilterPills();
     renderZones();
     renderMenu();
