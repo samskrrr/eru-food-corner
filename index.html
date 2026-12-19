@@ -2173,6 +2173,7 @@
             const done = tried.concat(cur);
             const next = exts.find(e => !done.includes(e));
             if (next) tryLoad(src.replace(/\.[^.]+$/, "." + next), done);
+            else if (src.startsWith("images/")) tryLoad(src.slice(7), []);
           };
           t.src = src;
         };
@@ -2268,6 +2269,7 @@
         img.addEventListener("error", () => {
           const exts = ["jpg", "jpeg", "png", "webp"];
           const src = img.getAttribute("src");
+          if (src.startsWith("images/")) { img.src = src.slice(7); return; }
           const tried = (img.dataset.tried || "").split(",").filter(Boolean);
           const cur = src.split(".").pop().toLowerCase();
           if (!tried.includes(cur)) tried.push(cur);
