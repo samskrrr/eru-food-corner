@@ -1,0 +1,2597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eru Food Corner — Let's Eat Healthy, Drink Healthy | Akure, Ondo State</title>
+  <meta name="description" content="Eru Food Corner serves fresh, healthy meals (rice bowls, Afang & vegetable soups, granola bowls, sides) and chilled natural drinks (tigernut, zobo, yogurt, fresh juices & smoothies) delivered across Akure and Ondo State." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Palette blended directly from Eru Food Corner banner */
+      --burgundy: #7b111e;
+      --burgundy-dark: #570a13;
+      --burgundy-soft: #9c2533;
+      --blush: #c9959a;
+      --blush-light: #f4e6e8;
+      --cream-bg: #faf7f4;
+      --cream-alt: #f3ede6;
+      --surface: #ffffff;
+      --border: #e8ded5;
+      --text: #231919;
+      --text-muted: #625352;
+      --herb: #2e6e3e;
+      --herb-light: #e7f2e9;
+      --citrus: #d9822b;
+      --citrus-light: #fdf1e3;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1da851;
+      --shadow-sm: 0 2px 8px rgba(40, 18, 20, 0.06);
+      --shadow-md: 0 10px 28px rgba(40, 18, 20, 0.09);
+      --shadow-lg: 0 20px 48px rgba(40, 18, 20, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --font-display: "Kaushan Script", Georgia, "Times New Roman", cursive, serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background-color: var(--cream-bg);
+      /* Subtle whitewashed wood-plank texture echoing the brand banner */
+      background-image:
+        repeating-linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.55) 0px,
+          rgba(255, 255, 255, 0.55) 68px,
+          rgba(220, 207, 195, 0.18) 68px,
+          rgba(220, 207, 195, 0.18) 70px
+        );
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Announcement Strip */
+    .topbar {
+      background: var(--burgundy);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      text-align: center;
+    }
+    .topbar a {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 600;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(250, 247, 244, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo-mark {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+    .nav-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+    .nav-brand-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--burgundy);
+      letter-spacing: 0.2px;
+    }
+    .nav-brand-sub {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.18s ease;
+    }
+    .nav-links a:hover {
+      color: var(--burgundy);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background: var(--burgundy);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(123, 17, 30, 0.22);
+    }
+    .btn-primary:hover {
+      background: var(--burgundy-dark);
+      transform: translateY(-1px);
+    }
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.25);
+    }
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--burgundy);
+      border-color: var(--blush);
+    }
+    .btn-outline:hover {
+      border-color: var(--burgundy);
+      background: var(--blush-light);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      padding: 8px 12px;
+    }
+    .btn-ghost:hover {
+      background: rgba(123, 17, 30, 0.06);
+    }
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.82rem;
+    }
+    .cart-toggle-btn {
+      position: relative;
+      background: var(--burgundy);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(123, 17, 30, 0.2);
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+    .cart-toggle-btn:hover {
+      background: var(--burgundy-dark);
+    }
+    .cart-badge {
+      background: #fff;
+      color: var(--burgundy);
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+    }
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 12px 20px 18px;
+      background: var(--cream-bg);
+    }
+    .mobile-nav.open {
+      display: block;
+    }
+    .mobile-nav a {
+      display: block;
+      padding: 10px 4px;
+      font-weight: 600;
+      color: var(--text);
+      border-bottom: 1px dashed var(--border);
+    }
+    .mobile-nav a:last-child {
+      border-bottom: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 48px 0 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-emblem-card {
+      position: relative;
+      padding: 8px 0;
+    }
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--herb-light);
+      color: var(--herb);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(46, 110, 62, 0.18);
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+    .brand-arc-wrap {
+      position: relative;
+      padding: 20px 28px 20px 26px;
+      border-left: 5px solid var(--burgundy);
+      border-top: 4px solid var(--burgundy);
+      border-bottom: 4px solid var(--burgundy);
+      border-radius: 110px 24px 24px 110px;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.88), rgba(244, 230, 232, 0.45));
+      box-shadow: var(--shadow-sm);
+      max-width: 520px;
+    }
+    .brand-cutlery-deco {
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      width: 64px;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.45rem, 5vw, 3.85rem);
+      line-height: 1.05;
+      color: var(--burgundy);
+      letter-spacing: 0.3px;
+      padding-right: 52px;
+    }
+    .hero-tagline {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .hero-tagline::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--blush);
+      display: inline-block;
+    }
+    .hero-desc {
+      margin-top: 20px;
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      max-width: 510px;
+    }
+    .hero-ctas {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hero-social-strip {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .social-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .social-chip:hover {
+      transform: translateY(-1px);
+      border-color: var(--blush);
+    }
+    .chip-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+    .chip-wa { background: var(--whatsapp); }
+    .chip-tt { background: #141414; }
+
+    /* Hero Right Visual Collage */
+    .hero-showcase {
+      position: relative;
+    }
+    .hero-banner-photo {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 4px solid #fff;
+      display: none;
+    }
+    .collage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .collage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s ease;
+    }
+    .collage-card:hover {
+      transform: translateY(-3px);
+    }
+    .collage-card:nth-child(2) {
+      transform: translateY(18px);
+    }
+    .collage-card:nth-child(2):hover {
+      transform: translateY(14px);
+    }
+    .collage-card:nth-child(4) {
+      transform: translateY(18px);
+    }
+    .collage-card:nth-child(4):hover {
+      transform: translateY(14px);
+    }
+    .collage-art {
+      height: 118px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .collage-card h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .collage-card span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Section Headings */
+    .section {
+      padding: 64px 0;
+    }
+    .section-alt {
+      background: var(--cream-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 36px;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--burgundy);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      background: var(--blush-light);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.95rem, 3.6vw, 2.7rem);
+      color: var(--burgundy);
+      line-height: 1.15;
+    }
+    .section-subtitle {
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Price notice banner */
+    .price-notice {
+      max-width: 780px;
+      margin: 0 auto 28px;
+      background: #fff;
+      border: 1.5px dashed var(--blush);
+      border-radius: var(--radius-md);
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .price-notice strong {
+      color: var(--burgundy);
+    }
+
+    /* Filter & Search Bar */
+    .menu-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .pill:hover {
+      border-color: var(--blush);
+      color: var(--burgundy);
+    }
+    .pill.active {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(123, 17, 30, 0.2);
+    }
+    .search-box {
+      position: relative;
+      min-width: 240px;
+      flex: 1;
+      max-width: 310px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+    .search-box input:focus {
+      border-color: var(--burgundy);
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Menu Grid & Product Cards */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 22px;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .product-media {
+      position: relative;
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .featured-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--burgundy);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .cat-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .product-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+    .product-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .product-name {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .product-price {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--burgundy);
+      white-space: nowrap;
+      text-align: right;
+    }
+    .price-tbd {
+      background: var(--blush-light);
+      color: var(--burgundy);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    .product-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+    .dietary-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--herb-light);
+      color: var(--herb);
+    }
+    .tag.allergen {
+      background: var(--citrus-light);
+      color: #9e560d;
+    }
+    .tag.chilled {
+      background: #e6f1fa;
+      color: #1f5c8a;
+    }
+    .variant-row {
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .variant-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .variant-select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--cream-bg);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+    .variant-select:focus {
+      border-color: var(--burgundy);
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .card-actions .btn-primary {
+      flex: 1;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+
+    /* Info / Trust Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .pillar-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--blush-light);
+      color: var(--burgundy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .pillar-icon.green {
+      background: var(--herb-light);
+      color: var(--herb);
+    }
+    .pillar-icon.citrus {
+      background: var(--citrus-light);
+      color: var(--citrus);
+    }
+    .pillar-card h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .pillar-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Delivery Section */
+    .delivery-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .zones-card, .steps-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .zones-card h3, .steps-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--burgundy);
+      margin-bottom: 8px;
+    }
+    .zone-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 18px 0 14px;
+    }
+    .zone-item {
+      background: var(--cream-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .zone-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .zone-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .step-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .step-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--burgundy);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-item h4 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+    .step-item p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Catering Form Section */
+    .catering-box {
+      background: linear-gradient(135deg, var(--burgundy) 0%, #5a0b15 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .catering-box h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .catering-box p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+    .catering-perks {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.94);
+    }
+    .catering-form {
+      background: var(--surface);
+      color: var(--text);
+      padding: 24px;
+      border-radius: var(--radius-md);
+      display: grid;
+      gap: 12px;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      background: var(--cream-bg);
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--burgundy);
+      background: #fff;
+    }
+    .field textarea {
+      resize: vertical;
+      min-height: 68px;
+    }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 14, 16, 0.45);
+      z-index: 140;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(440px, 100vw);
+      background: var(--surface);
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -8px 0 36px rgba(30, 14, 16, 0.18);
+    }
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--cream-bg);
+    }
+    .drawer-header h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--burgundy);
+    }
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .close-btn:hover {
+      background: var(--blush-light);
+      color: var(--burgundy);
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--cream-bg);
+    }
+    .cart-item-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .cart-item-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .cart-item-price {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-top: 4px;
+    }
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 6px;
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: none;
+      background: var(--blush-light);
+      color: var(--burgundy);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-btn:hover {
+      background: var(--burgundy);
+      color: #fff;
+    }
+    .qty-val {
+      min-width: 18px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .fulfillment-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .toggle-opt {
+      padding: 9px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .toggle-opt.active {
+      border-color: var(--burgundy);
+      background: var(--blush-light);
+      color: var(--burgundy);
+    }
+    .checkout-fields {
+      display: grid;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .drawer-footer {
+      border-top: 1px solid var(--border);
+      padding: 16px 20px;
+      background: var(--cream-bg);
+      display: grid;
+      gap: 10px;
+    }
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+    .total-line.grand {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--burgundy);
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+    }
+
+    /* Owner Price Manager Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 12, 14, 0.55);
+      z-index: 170;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      background: var(--surface);
+      width: min(680px, 100%);
+      max-height: 88vh;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+      display: grid;
+      gap: 12px;
+    }
+    .price-editor-row {
+      display: grid;
+      grid-template-columns: 1fr 140px;
+      gap: 10px;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .price-editor-row input {
+      padding: 8px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #231416;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 48px 0 24px;
+      margin-top: 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .footer-tagline {
+      font-size: 0.78rem;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-top: 6px;
+      font-weight: 700;
+    }
+    footer h4 {
+      color: #fff;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    footer ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+    footer a:hover {
+      color: var(--blush);
+    }
+    .footer-bottom {
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+    .owner-link {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .owner-link:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Floating WhatsApp Button */
+    .wa-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 80;
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      background: var(--whatsapp);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.42);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .wa-fab:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(90px);
+      background: #231919;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid, .delivery-grid, .catering-box {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .collage-card:nth-child(2),
+      .collage-card:nth-child(4) {
+        transform: none;
+      }
+      .hero-showcase {
+        max-width: 540px;
+      }
+    }
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .hero {
+        padding: 32px 0 40px;
+      }
+      .brand-arc-wrap {
+        padding: 18px 20px;
+        border-radius: 60px 18px 18px 60px;
+      }
+      .hero-title {
+        padding-right: 40px;
+      }
+      .form-row-2, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .catering-box {
+        padding: 24px 20px;
+      }
+      .section {
+        padding: 46px 0;
+      }
+      .wa-fab {
+        width: 52px;
+        height: 52px;
+        right: 16px;
+        bottom: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Strip -->
+  <div class="topbar">
+    Fresh healthy meals &amp; chilled natural drinks delivered across <strong>Akure &amp; Ondo State</strong> ·
+    Order directly on <a href="https://wa.me/2347036600869" target="_blank" rel="noopener">WhatsApp (07036600869)</a>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-brand">
+        <svg class="nav-logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" stroke="#7b111e" stroke-width="3.2" stroke-dasharray="104 28" stroke-linecap="round" transform="rotate(-110 24 24)" />
+          <path d="M19 16v9c0 2 1.2 3.2 2.5 3.5V35M19 16v6m2.5-6v6" stroke="#c9959a" stroke-width="2" stroke-linecap="round"/>
+          <path d="M29 16c-2.3 0-3.8 2.1-3.8 4.6 0 2.1 1.2 3.6 2.8 4V35h2V24.6c1.6-.4 2.8-1.9 2.8-4 0-2.5-1.5-4.6-3.8-4.6Z" fill="#c9959a"/>
+        </svg>
+        <div class="nav-brand-text">
+          <span class="nav-brand-title">Eru Food Corner</span>
+          <span class="nav-brand-sub">Akure · Ondo State</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#delivery">Delivery</a></li>
+        <li><a href="#catering">Bulk Orders</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="cart-toggle-btn" id="openCartBtn" type="button" aria-label="Open order cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>Order</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#231919" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#menu">Menu</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#delivery">Delivery Areas</a>
+      <a href="#catering">Bulk &amp; Event Orders</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-emblem-card">
+          <div class="location-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Delivering across Akure &amp; Ondo State
+          </div>
+
+          <div class="brand-arc-wrap">
+            <!-- Signature dusty-rose cutlery motif -->
+            <svg class="brand-cutlery-deco" viewBox="0 0 80 76" fill="none" aria-hidden="true">
+              <path d="M16 14c-4 1-6 8-6 17 0 6 2 9 5 10v24h4V14h-3Z" fill="#c9959a"/>
+              <path d="M35 14v17c0 3 1.8 5 4 5.5V65h4V36.5c2.2-.5 4-2.5 4-5.5V14h-3v13h-1.8V14h-2.4v13H38V14h-3Z" fill="#c9959a"/>
+              <ellipse cx="64" cy="24" rx="9" ry="12" fill="#c9959a"/>
+              <rect x="62" y="34" width="4" height="31" rx="2" fill="#c9959a"/>
+            </svg>
+            <h1 class="hero-title">Eru Food Corner</h1>
+            <div class="hero-tagline">Let's Eat Healthy, Drink Healthy</div>
+          </div>
+
+          <p class="hero-desc">
+            Wholesome rice bowls, rich homemade soups, crisp sides, yogurt &amp; granola bowls, and chilled natural drinks — tigernut, zobo, yogurt, fresh juices &amp; smoothies — freshly prepared and delivered across Akure and Ondo State.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#menu" class="btn btn-primary">
+              Browse Full Menu
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="https://wa.me/2347036600869?text=Hello%20Eru%20Food%20Corner!%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="btn btn-whatsapp">
+              Order on WhatsApp
+            </a>
+          </div>
+
+          <div class="hero-social-strip">
+            <a class="social-chip" href="https://wa.me/2347036600869" target="_blank" rel="noopener">
+              <span class="chip-icon chip-wa">W</span>
+              <span>07036600869</span>
+            </a>
+            <a class="social-chip" href="https://www.tiktok.com/@eat.with_eru" target="_blank" rel="noopener">
+              <span class="chip-icon chip-tt">&#9835;</span>
+              <span>@eat.with_eru</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase (auto-uses your banner photo if heroBannerImage is set in config) -->
+        <div class="hero-showcase">
+          <img id="heroBannerPhoto" class="hero-banner-photo" alt="Eru Food Corner healthy meals and drinks banner" />
+          <div class="collage-grid" id="heroCollage">
+            <div class="collage-card">
+              <div class="collage-art" style="background: linear-gradient(135deg, #f8ece5, #e6c6b8);">
+                <svg viewBox="0 0 120 96" width="118" height="94" aria-hidden="true">
+                  <ellipse cx="60" cy="70" rx="44" ry="18" fill="#5b453a"/>
+                  <ellipse cx="60" cy="56" rx="44" ry="24" fill="#d8a276"/>
+                  <ellipse cx="60" cy="54" rx="38" ry="19" fill="#c76e33"/>
+                  <ellipse cx="44" cy="48" rx="13" ry="8" fill="#e59e39" transform="rotate(-14 44 48)"/>
+                  <ellipse cx="75" cy="56" rx="12" ry="7" fill="#9a3a1d" transform="rotate(12 75 56)"/>
+                  <circle cx="54" cy="42" r="4.5" fill="#46813e"/>
+                  <circle cx="67" cy="44" r="4" fill="#de4a35"/>
+                  <circle cx="62" cy="60" r="3.5" fill="#f3c652"/>
+                  <circle cx="48" cy="61" r="3" fill="#46813e"/>
+                </svg>
+              </div>
+              <h3>Rice, Plantain &amp; Chicken Bowl</h3>
+              <span>Hearty Healthy Meals</span>
+            </div>
+
+            <div class="collage-card">
+              <div class="collage-art" style="background: linear-gradient(135deg, #eef4f7, #f5e6e8);">
+                <svg viewBox="0 0 120 96" width="118" height="94" aria-hidden="true">
+                  <ellipse cx="60" cy="58" rx="40" ry="24" fill="#d9d1c9"/>
+                  <ellipse cx="60" cy="53" rx="36" ry="21" fill="#ffffff"/>
+                  <circle cx="48" cy="45" r="7" fill="#c4243e"/>
+                  <circle cx="58" cy="41" r="5" fill="#2e3159"/>
+                  <circle cx="43" cy="56" r="4.5" fill="#2e3159"/>
+                  <circle cx="65" cy="49" r="7.5" fill="#f7e8a9"/>
+                  <circle cx="76" cy="55" r="7.5" fill="#f7e8a9"/>
+                  <path d="M52 64c6 4 20 5 26-2-4-7-18-8-26 2Z" fill="#b7804c"/>
+                  <circle cx="58" cy="62" r="2.2" fill="#7a4c25"/>
+                  <circle cx="68" cy="64" r="2" fill="#7a4c25"/>
+                </svg>
+              </div>
+              <h3>Yogurt, Fruit &amp; Granola Bowl</h3>
+              <span>Light &amp; Probiotic-Rich</span>
+            </div>
+
+            <div class="collage-card">
+              <div class="collage-art" style="background: linear-gradient(135deg, #f3e4e7, #ebe0d4);">
+                <svg viewBox="0 0 120 96" width="118" height="94" aria-hidden="true">
+                  <rect x="26" y="24" width="26" height="54" rx="8" fill="#6b0d1e"/>
+                  <rect x="29" y="22" width="20" height="4" rx="2" fill="#9c2533"/>
+                  <circle cx="29" cy="24" r="10" fill="#f39c2b"/>
+                  <circle cx="29" cy="24" r="7" fill="#ffd27d"/>
+                  <rect x="64" y="18" width="28" height="60" rx="9" fill="#e9dac3"/>
+                  <rect x="70" y="11" width="16" height="9" rx="3" fill="#c9959a"/>
+                  <rect x="68" y="34" width="20" height="39" rx="5" fill="#f6ecdc"/>
+                  <path d="M40 34c-4-5-10-4-12 2 5 2 10 1 12-2Z" fill="#3a8a47"/>
+                </svg>
+              </div>
+              <h3>Zobo &amp; Tigernut Drinks</h3>
+              <span>Chilled &amp; Naturally Sweet</span>
+            </div>
+
+            <div class="collage-card">
+              <div class="collage-art" style="background: linear-gradient(135deg, #e7f2e9, #f7e6df);">
+                <svg viewBox="0 0 120 96" width="118" height="94" aria-hidden="true">
+                  <ellipse cx="44" cy="58" rx="31" ry="20" fill="#4f3e36"/>
+                  <ellipse cx="44" cy="54" rx="27" ry="16" fill="#2d6833"/>
+                  <circle cx="37" cy="51" r="6" fill="#7c4727"/>
+                  <circle cx="52" cy="55" r="5.5" fill="#633519"/>
+                  <circle cx="43" cy="59" r="3" fill="#c96b27"/>
+                  <rect x="79" y="26" width="26" height="50" rx="7" fill="#e95e60"/>
+                  <path d="M97 26l13-11 2 14-15-3Z" fill="#f3c63f"/>
+                  <ellipse cx="92" cy="27" rx="12" ry="3.5" fill="#f99596"/>
+                </svg>
+              </div>
+              <h3>Afang Soup &amp; Fresh Juice</h3>
+              <span>Home-Style &amp; Vitamin-Rich</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section section-alt" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Fresh Daily Menu</span>
+          <h2 class="section-title">Healthy Meals &amp; Chilled Drinks</h2>
+          <p class="section-subtitle">
+            Select your preferred bowl size or bottle volume, add items to your cart, and send your order straight to our WhatsApp in one tap.
+          </p>
+        </div>
+
+        <div class="price-notice" id="priceNotice">
+          <div>
+            <strong>Price List Coming Soon:</strong> Prices are currently set to <em>Price on request</em>. You can still build your full cart and send it on WhatsApp for instant confirmation.
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="openPriceModalTop">Add / Edit Prices</button>
+        </div>
+
+        <div class="menu-controls">
+          <div class="filter-pills" id="filterPills" role="tablist" aria-label="Menu categories"></div>
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="menuSearch" placeholder="Search rice, afang, zobo, smoothie..." aria-label="Search menu items" />
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us / Storage & Freshness -->
+    <section class="section" id="why-us">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Our Promise</span>
+          <h2 class="section-title">Prepared Fresh, Packed With Care</h2>
+          <p class="section-subtitle">
+            Honest ingredients, clear allergen info, and cold-chain handling for our fresh drinks.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Hygienic Daily Prep</h3>
+            <p>Meals and drinks are prepared cleanly in small batches using fresh vegetables, ripe fruits, and balanced seasoning.</p>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </div>
+            <h3>Naturally Nourishing</h3>
+            <p>Lightly oiled Nigerian classics, fiber-rich bowls, and cold-pressed drinks with no artificial colors or harsh additives.</p>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon citrus">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+            </div>
+            <h3>Clear Allergen &amp; Storage Notes</h3>
+            <p>Yogurt contains dairy; tigernut is dairy-free (note if sensitive to nuts/tubers). Keep all fresh drinks refrigerated and shake well before drinking.</p>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            </div>
+            <h3>Fast Akure &amp; Ondo Delivery</h3>
+            <p>Smooth doorstep drop-off within Akure and arranged dispatch to neighboring towns in Ondo State, plus convenient pickup option.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery Zones & How to Order -->
+    <section class="section section-alt" id="delivery">
+      <div class="container delivery-grid">
+        <div class="zones-card">
+          <h3>Akure &amp; Ondo State Delivery Zones</h3>
+          <p style="font-size:0.9rem;color:var(--text-muted);">
+            Select your location inside the cart drawer before sending your order. Delivery fees can be updated anytime in the site config.
+          </p>
+          <div class="zone-list" id="zoneList"></div>
+          <p style="font-size:0.8rem;color:var(--text-muted);">
+            <strong>Note:</strong> Locations outside Akure metropolis may require advance scheduling or waybill dispatch. Pickup details are shared upon order confirmation.
+          </p>
+        </div>
+
+        <div class="steps-card">
+          <h3>How to Order</h3>
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <h4>Browse &amp; Pick Sizes</h4>
+              <p>Choose healthy rice bowls, soups, sides, or chilled drinks (350ml, 500ml, 1L, or bundle packs).</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <h4>Enter Delivery Details</h4>
+              <p>Open your cart, select Delivery or Pickup, pick your Akure / Ondo State area, and add spice/sugar notes.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <h4>Confirm &amp; Pay</h4>
+              <p>Send your pre-filled order to WhatsApp (<strong>07036600869</strong>) to confirm availability, total, and payment transfer details.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <h4>Fresh Delivery to You</h4>
+              <p>Once confirmed, we prepare/pack your order fresh and dispatch chilled drinks ready to enjoy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bulk / Event / Meal Prep Catering -->
+    <section class="section" id="catering">
+      <div class="container">
+        <div class="catering-box">
+          <div>
+            <h2>Events, Offices &amp; Weekly Meal Plans</h2>
+            <p>
+              Planning a birthday, office lunch, seminar, naming ceremony, or weekly healthy drink pack in Akure or Ondo State? Request a custom quote directly on WhatsApp.
+            </p>
+            <ul class="catering-perks">
+              <li>&#10003; Bulk bottles of Tigernut, Zobo, Yogurt &amp; Fresh Juice</li>
+              <li>&#10003; Event trays &amp; family-size Afang / Vegetable soup bowls</li>
+              <li>&#10003; Office lunch boxes &amp; custom weekly meal prep bundles</li>
+            </ul>
+          </div>
+
+          <form class="catering-form" id="cateringForm">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="catName">Your Name</label>
+                <input id="catName" type="text" placeholder="e.g. Tunde A." required />
+              </div>
+              <div class="field">
+                <label for="catType">Inquiry Type</label>
+                <select id="catType">
+                  <option>Event / Party Order</option>
+                  <option>Office / Team Lunch</option>
+                  <option>Weekly Meal Plan</option>
+                  <option>Bulk Drinks Pack</option>
+                  <option>Family Soup Bowls</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="catDate">Needed Date</label>
+                <input id="catDate" type="date" />
+              </div>
+              <div class="field">
+                <label for="catGuests">Estimated Portions / Bottles</label>
+                <input id="catGuests" type="number" min="5" placeholder="e.g. 25" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="catNotes">Meals, Drinks &amp; Location</label>
+              <textarea id="catNotes" placeholder="Tell us which dishes/drinks you want and where in Ondo State..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-whatsapp" style="width:100%;">
+              Request Quote on WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Eru Food Corner</div>
+          <div class="footer-tagline">Let's Eat Healthy, Drink Healthy</div>
+          <p style="font-size:0.88rem;margin-top:12px;max-width:340px;color:rgba(255,255,255,0.75);">
+            Healthy Nigerian meals and freshly prepared natural drinks serving Akure and neighboring towns across Ondo State.
+          </p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#menu">Full Menu</a></li>
+            <li><a href="#why-us">Freshness &amp; Storage</a></li>
+            <li><a href="#delivery">Delivery Areas</a></li>
+            <li><a href="#catering">Bulk &amp; Event Catering</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact &amp; Social</h4>
+          <ul>
+            <li>WhatsApp / Call: <a href="tel:+2347036600869"><strong>07036600869</strong></a></li>
+            <li>TikTok: <a href="https://www.tiktok.com/@eat.with_eru" target="_blank" rel="noopener"><strong>@eat.with_eru</strong></a></li>
+            <li>Service Area: Akure, Ondo State</li>
+            <li>Hours: <span style="color:var(--blush);">[Add opening hours in config]</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="yearNow"></span> Eru Food Corner. All rights reserved.</span>
+        <button type="button" class="owner-link" id="openPriceModalFooter">Owner: Set / Preview Prices</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/2347036600869?text=Hello%20Eru%20Food%20Corner!%20I%20have%20an%20inquiry." target="_blank" rel="noopener" class="wa-fab" aria-label="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.78 14.13c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.62-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.64-.07.18-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.02.97.3.15.49.22.56.34.08.13.08.73-.17 1.41Z"/></svg>
+  </a>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Order Cart">
+    <div class="drawer-header">
+      <h3>Your Order Cart</h3>
+      <button type="button" class="close-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="cartItemsWrap"></div>
+
+      <div class="checkout-fields" id="checkoutFields">
+        <div class="fulfillment-toggle">
+          <button type="button" class="toggle-opt active" data-mode="Delivery">Delivery</button>
+          <button type="button" class="toggle-opt" data-mode="Pickup">Pickup</button>
+        </div>
+
+        <div class="field">
+          <label for="custName">Your Name *</label>
+          <input type="text" id="custName" placeholder="Full name" />
+        </div>
+
+        <div class="field" id="zoneFieldWrap">
+          <label for="custZone">Delivery Area (Akure / Ondo State) *</label>
+          <select id="custZone"></select>
+        </div>
+
+        <div class="field" id="addressFieldWrap">
+          <label for="custAddress">Street / Landmark *</label>
+          <input type="text" id="custAddress" placeholder="e.g. Beside First Bank, Alagbaka" />
+        </div>
+
+        <div class="field">
+          <label for="custNote">Special Notes (Spice level, sugar preference, allergies)</label>
+          <textarea id="custNote" placeholder="e.g. Light pepper, unsweetened zobo, no dairy"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="total-line">
+        <span>Items Subtotal</span>
+        <strong id="cartSubtotal">Price TBD</strong>
+      </div>
+      <div class="total-line" id="deliveryFeeLine">
+        <span>Delivery Fee</span>
+        <strong id="cartDeliveryFee">Confirm on WhatsApp</strong>
+      </div>
+      <div class="total-line grand">
+        <span>Estimated Total</span>
+        <strong id="cartGrandTotal">To be confirmed</strong>
+      </div>
+      <button type="button" class="btn btn-whatsapp" id="sendWhatsAppOrderBtn" style="width:100%;">
+        Send Order on WhatsApp
+      </button>
+      <button type="button" class="btn btn-outline btn-sm" id="copyOrderBtn" style="width:100%;">
+        Copy Order Summary
+      </button>
+    </div>
+  </aside>
+
+  <!-- Owner Price Editor Modal -->
+  <div class="modal-backdrop" id="priceModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="priceModalTitle">
+      <div class="drawer-header">
+        <h3 id="priceModalTitle">Owner Price Setup (Preview &amp; Export)</h3>
+        <button type="button" class="close-btn" id="closePriceModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.86rem;color:var(--text-muted);">
+          Enter Naira (&#8358;) prices below to preview them live in your browser (saved locally). When ready to update <code>index.html</code> permanently, click <strong>Copy Price Snippet</strong> and paste it into <code>OWNER_PRICES</code> near the top of the script.
+        </p>
+        <div id="priceEditorRows"></div>
+      </div>
+      <div class="drawer-footer" style="grid-template-columns:1fr 1fr;display:grid;">
+        <button type="button" class="btn btn-primary btn-sm" id="savePreviewPrices">Apply Live Preview</button>
+        <button type="button" class="btn btn-outline btn-sm" id="copyPriceSnippet">Copy Price Snippet</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =====================================================================
+       EASY CONFIGURATION — EDIT YOUR BUSINESS DETAILS, AREAS & PRICES HERE
+       ===================================================================== */
+    const STORE_CONFIG = {
+      brandName: "Eru Food Corner",
+      tagline: "Let's Eat Healthy, Drink Healthy",
+      whatsappNumber: "2347036600869", // Country code + number without '+'
+      displayPhone: "07036600869",
+      tiktokHandle: "@eat.with_eru",
+      tiktokUrl: "https://www.tiktok.com/@eat.with_eru",
+      cityLabel: "Akure & Ondo State",
+      currency: "₦",
+      // Optional: save your banner photo in the same folder and set e.g. "banner.jpg"
+      heroBannerImage: ""
+    };
+
+    // Set any delivery fee number (e.g. 1500), or leave null until you finalize rates
+    const DELIVERY_ZONES = [
+      { id: "alagbaka", name: "Alagbaka", eta: "Akure", fee: null },
+      { id: "ijapo", name: "Ijapo Estate", eta: "Akure", fee: null },
+      { id: "futa", name: "FUTA / North Gate", eta: "Akure", fee: null },
+      { id: "obaile", name: "Oba-Ile", eta: "Akure", fee: null },
+      { id: "oyemekun", name: "Oyemekun / Arakale", eta: "Akure", fee: null },
+      { id: "oda", name: "Oda Road / Ilesa Garage", eta: "Akure", fee: null },
+      { id: "ondo", name: "Ondo Town", eta: "Scheduled / Waybill", fee: null },
+      { id: "owo", name: "Owo", eta: "Scheduled / Waybill", fee: null },
+      { id: "other", name: "Other Ondo State Area", eta: "Confirm on WhatsApp", fee: null }
+    ];
+
+    /* QUICK PRICE LIST: Replace `null` with your Naira price (e.g. 3500) */
+    const OWNER_PRICES = {
+      "rice-plantain-chicken": { "Regular Bowl": null, "Large Bowl": null },
+      "veg-coconut-rice": { "Regular Bowl": null, "Large Bowl": null },
+      "ofada-rice": { "Regular Bowl": null, "Large Bowl": null },
+      "afang-soup": { "Single Bowl": null, "1 Litre Bowl": null, "2 Litre Bowl": null },
+      "efo-riro": { "Single Bowl": null, "1 Litre Bowl": null, "2 Litre Bowl": null },
+      "okra-soup": { "Single Bowl": null, "1 Litre Bowl": null, "2 Litre Bowl": null },
+      "yogurt-granola-bowl": { "Standard Bowl": null, "Large Bowl": null },
+      "garden-salad": { "Single Pack": null, "Large Pack": null },
+      "plantain-moimoi": { "Plantain Side": null, "Moi-Moi Wrap": null, "Plantain + Moi-Moi": null },
+      "tigernut-drink": { "350ml Bottle": null, "500ml Bottle": null, "1 Litre Bottle": null },
+      "zobo-drink": { "350ml Bottle": null, "500ml Bottle": null, "1 Litre Bottle": null },
+      "creamy-yogurt": { "350ml Bottle": null, "500ml Bottle": null, "1 Litre Bottle": null },
+      "fresh-juice": { "Watermelon (500ml)": null, "Pineapple (500ml)": null, "Mixed Fruit (500ml)": null, "1 Litre Bottle": null },
+      "fruit-smoothie": { "Berry-Banana (500ml)": null, "Mango-Pineapple (500ml)": null, "Green Glow (500ml)": null },
+      "lunch-combo": { "Meal + 350ml Drink": null, "Meal + 500ml Drink": null },
+      "drink-sampler": { "4 × 350ml Pack": null, "4 × 500ml Pack": null },
+      "weekly-plan": { "5 Weekday Lunches": null, "5 Lunches + 5 Drinks": null }
+    };
+
+    const CATEGORIES = [
+      "All",
+      "Healthy Rice",
+      "Soups",
+      "Side Dishes",
+      "Chilled Drinks",
+      "Combos & Plans"
+    ];
+
+    /* To use real photos later, set image: "images/your-photo.jpg" on any item */
+    const MENU_ITEMS = [
+      {
+        id: "rice-plantain-chicken",
+        name: "Rice, Plantain & Chicken Bowl",
+        category: "Healthy Rice",
+        featured: true,
+        desc: "Seasoned wholesome rice bowl served with tender chicken, golden sweet plantain, and crisp stir-fried veggies.",
+        tags: [{ text: "Fresh Daily", type: "default" }, { text: "High Protein", type: "default" }],
+        variants: ["Regular Bowl", "Large Bowl"],
+        bg: "linear-gradient(135deg, #f8ece5, #ebd2c3)",
+        art: "riceBowl",
+        image: ""
+      },
+      {
+        id: "veg-coconut-rice",
+        name: "Vegetable / Coconut Rice Bowl",
+        category: "Healthy Rice",
+        featured: false,
+        desc: "Fragrant rice lightly cooked with colorful peppers, carrots, green peas, and your choice of lean protein.",
+        tags: [{ text: "Balanced Meal", type: "default" }],
+        variants: ["Regular Bowl", "Large Bowl"],
+        bg: "linear-gradient(135deg, #edf4e9, #f5ecd8)",
+        art: "vegRice",
+        image: ""
+      },
+      {
+        id: "ofada-rice",
+        name: "Ofada Rice & Light Stew",
+        category: "Healthy Rice",
+        featured: false,
+        desc: "Local unpolished Ofada rice paired with lightly oiled pepper sauce, herbs, and boiled egg or lean meat.",
+        tags: [{ text: "Whole Grain", type: "default" }],
+        variants: ["Regular Bowl", "Large Bowl"],
+        bg: "linear-gradient(135deg, #f7eadf, #e8d8c5)",
+        art: "ofada",
+        image: ""
+      },
+      {
+        id: "afang-soup",
+        name: "Afang Soup",
+        category: "Soups",
+        featured: true,
+        desc: "Traditional nutrient-rich waterleaf and okazi greens simmered with lean beef, fish, and clean seasoning.",
+        tags: [{ text: "Fresh Greens", type: "default" }, { text: "Refrigerate Extra", type: "chilled" }],
+        variants: ["Single Bowl", "1 Litre Bowl", "2 Litre Bowl"],
+        bg: "linear-gradient(135deg, #e5f0e5, #d5e5d5)",
+        art: "afang",
+        image: ""
+      },
+      {
+        id: "efo-riro",
+        name: "Efo Riro (Vegetable Soup)",
+        category: "Soups",
+        featured: false,
+        desc: "Rich, savory green vegetable soup made with minimal oil, blended peppers, and wholesome proteins.",
+        tags: [{ text: "Low Oil Option", type: "default" }],
+        variants: ["Single Bowl", "1 Litre Bowl", "2 Litre Bowl"],
+        bg: "linear-gradient(135deg, #f6e7e3, #e6f0e3)",
+        art: "efo",
+        image: ""
+      },
+      {
+        id: "okra-soup",
+        name: "Fresh Okra Soup",
+        category: "Soups",
+        featured: false,
+        desc: "Crisp chopped fresh okra cooked gently with seafood or lean meat—ask for optional oat or wheat swallow.",
+        tags: [{ text: "Light & Fiber-Rich", type: "default" }],
+        variants: ["Single Bowl", "1 Litre Bowl", "2 Litre Bowl"],
+        bg: "linear-gradient(135deg, #e7f3e8, #f2f5de)",
+        art: "okra",
+        image: ""
+      },
+      {
+        id: "yogurt-granola-bowl",
+        name: "Yogurt, Fruit & Granola Bowl",
+        category: "Side Dishes",
+        featured: true,
+        desc: "Creamy chilled yogurt topped with fresh berries, sliced banana, and crunchy golden granola clusters.",
+        tags: [{ text: "Contains Dairy", type: "allergen" }, { text: "Keep Chilled", type: "chilled" }],
+        variants: ["Standard Bowl", "Large Bowl"],
+        bg: "linear-gradient(135deg, #eef2f5, #f5e6e8)",
+        art: "granolaBowl",
+        image: ""
+      },
+      {
+        id: "garden-salad",
+        name: "Fresh Garden Salad / Coleslaw",
+        category: "Side Dishes",
+        featured: false,
+        desc: "Crunchy cabbage, carrots, cucumbers, and sweet corn with a light dressing—perfect alongside any rice bowl.",
+        tags: [{ text: "Fresh Daily", type: "default" }, { text: "Keep Chilled", type: "chilled" }],
+        variants: ["Single Pack", "Large Pack"],
+        bg: "linear-gradient(135deg, #e9f5e6, #fdf5e4)",
+        art: "salad",
+        image: ""
+      },
+      {
+        id: "plantain-moimoi",
+        name: "Sweet Plantain & Moi-Moi",
+        category: "Side Dishes",
+        featured: false,
+        desc: "Golden roasted or lightly fried plantain slices and silky steamed bean pudding packed with plant protein.",
+        tags: [{ text: "Dairy-Free", type: "default" }],
+        variants: ["Plantain Side", "Moi-Moi Wrap", "Plantain + Moi-Moi"],
+        bg: "linear-gradient(135deg, #fdf0d8, #f4dfcf)",
+        art: "plantain",
+        image: ""
+      },
+      {
+        id: "tigernut-drink",
+        name: "Tigernut Drink",
+        category: "Chilled Drinks",
+        featured: true,
+        desc: "Smooth, creamy cold-pressed tigernut milk with natural sweetness and gentle spice. Shake well before drinking.",
+        tags: [{ text: "Dairy-Free", type: "default" }, { text: "Note: Tuber/Nut", type: "allergen" }, { text: "Keep Chilled", type: "chilled" }],
+        variants: ["350ml Bottle", "500ml Bottle", "1 Litre Bottle"],
+        bg: "linear-gradient(135deg, #f3ebdf, #e6d7c3)",
+        art: "tigernut",
+        image: ""
+      },
+      {
+        id: "zobo-drink",
+        name: "Zobo Drink",
+        category: "Chilled Drinks",
+        featured: true,
+        desc: "Refreshing hibiscus infusion steeped with ginger, pineapple, and natural fruit notes. Served ice-cold.",
+        tags: [{ text: "Dairy-Free", type: "default" }, { text: "Keep Chilled", type: "chilled" }],
+        variants: ["350ml Bottle", "500ml Bottle", "1 Litre Bottle"],
+        bg: "linear-gradient(135deg, #f4e2e5, #e8cfd4)",
+        art: "zobo",
+        image: ""
+      },
+      {
+        id: "creamy-yogurt",
+        name: "Creamy Homemade Yogurt",
+        category: "Chilled Drinks",
+        featured: false,
+        desc: "Thick, lightly sweetened chilled yogurt crafted for gut health and smooth refreshment.",
+        tags: [{ text: "Contains Dairy", type: "allergen" }, { text: "Keep Chilled", type: "chilled" }],
+        variants: ["350ml Bottle", "500ml Bottle", "1 Litre Bottle"],
+        bg: "linear-gradient(135deg, #f4f2ef, #e8e2dd)",
+        art: "yogurtDrink",
+        image: ""
+      },
+      {
+        id: "fresh-juice",
+        name: "Fresh Juice (Watermelon, Pineapple & more)",
+        category: "Chilled Drinks",
+        featured: true,
+        desc: "100% pure cold-pressed fruit juice—no added preservatives or artificial colors. Best enjoyed chilled.",
+        tags: [{ text: "No Added Sugar", type: "default" }, { text: "Keep Chilled", type: "chilled" }],
+        variants: ["Watermelon (500ml)", "Pineapple (500ml)", "Mixed Fruit (500ml)", "1 Litre Bottle"],
+        bg: "linear-gradient(135deg, #fce3e3, #fff1cf)",
+        art: "freshJuice",
+        image: ""
+      },
+      {
+        id: "fruit-smoothie",
+        name: "Healthy Fruit Smoothies",
+        category: "Chilled Drinks",
+        featured: false,
+        desc: "Velvety blended whole-fruit smoothies packed with vitamins and natural energy for morning or post-workout.",
+        tags: [{ text: "Freshly Blended", type: "default" }, { text: "Keep Chilled", type: "chilled" }],
+        variants: ["Berry-Banana (500ml)", "Mango-Pineapple (500ml)", "Green Glow (500ml)"],
+        bg: "linear-gradient(135deg, #f2e4f0, #f9e6cf)",
+        art: "smoothie",
+        image: ""
+      },
+      {
+        id: "lunch-combo",
+        name: "Healthy Lunch Box Combo",
+        category: "Combos & Plans",
+        featured: false,
+        desc: "One Rice Bowl of choice + fresh side + chilled Tigernut, Zobo, or Fresh Juice bottle in one neat pack.",
+        tags: [{ text: "Best Value", type: "default" }],
+        variants: ["Meal + 350ml Drink", "Meal + 500ml Drink"],
+        bg: "linear-gradient(135deg, #f7eae6, #e7f2e9)",
+        art: "combo",
+        image: ""
+      },
+      {
+        id: "drink-sampler",
+        name: "4-Bottle Drink Sampler Pack",
+        category: "Combos & Plans",
+        featured: false,
+        desc: "Try our favorites together: 1 Tigernut, 1 Zobo, 1 Yogurt, and 1 Fresh Juice or Smoothie bottle.",
+        tags: [{ text: "Contains Dairy (Yogurt)", type: "allergen" }, { text: "Keep Chilled", type: "chilled" }],
+        variants: ["4 × 350ml Pack", "4 × 500ml Pack"],
+        bg: "linear-gradient(135deg, #f5e6e8, #f3ecdf)",
+        art: "sampler",
+        image: ""
+      },
+      {
+        id: "weekly-plan",
+        name: "Weekly Healthy Meal Plan",
+        category: "Combos & Plans",
+        featured: false,
+        desc: "Five freshly prepared weekday healthy lunches for work, campus, or fitness goals—ask on WhatsApp for custom menu.",
+        tags: [{ text: "Advance Order", type: "default" }],
+        variants: ["5 Weekday Lunches", "5 Lunches + 5 Drinks"],
+        bg: "linear-gradient(135deg, #ece6e4, #e7f2e9)",
+        art: "mealPlan",
+        image: ""
+      }
+    ];
+
+    /* Inline crisp SVG illustrations matching the banner palette */
+    const ILLUSTRATIONS = {
+      riceBowl: `<svg viewBox="0 0 120 96" width="128" height="102" aria-hidden="true"><ellipse cx="60" cy="72" rx="44" ry="17" fill="#5b453a"/><ellipse cx="60" cy="56" rx="44" ry="23" fill="#d9a374"/><ellipse cx="60" cy="53" rx="38" ry="18" fill="#c97136"/><ellipse cx="44" cy="48" rx="13" ry="8" fill="#e59e39" transform="rotate(-14 44 48)"/><ellipse cx="75" cy="56" rx="12" ry="7" fill="#9a3a1d" transform="rotate(12 75 56)"/><circle cx="55" cy="42" r="4.5" fill="#3a8a47"/><circle cx="67" cy="44" r="4" fill="#e04936"/><circle cx="62" cy="60" r="3.5" fill="#f3c652"/><circle cx="48" cy="61" r="3" fill="#3a8a47"/></svg>`,
+      vegRice: `<svg viewBox="0 0 120 96" width="128" height="102" aria-hidden="true"><ellipse cx="60" cy="62" rx="42" ry="22" fill="#fff"/><ellipse cx="60" cy="57" rx="37" ry="18" fill="#f2d68d"/><circle cx="46" cy="52" r="4" fill="#2e7d32"/><circle cx="60" cy="48" r="4" fill="#ef6c00"/><circle cx="74" cy="56" r="4" fill="#2e7d32"/><circle cx="52" cy="62" r="3.5" fill="#c62828"/><circle cx="68" cy="62" r="3.5" fill="#ef6c00"/><ellipse cx="60" cy="46" rx="9" ry="5" fill="#8d4e2a"/></svg>`,
+      ofada: `<svg viewBox="0 0 120 96" width="128" height="102" aria-hidden="true"><ellipse cx="60" cy="60" rx="42" ry="23" fill="#e5d7c4"/><ellipse cx="60" cy="55" rx="36" ry="18" fill="#e6dcc6"/><path d="M40 52c8-10 34-10 42 1-5 10-33 11-42-1Z" fill="#7d2e1b"/><circle cx="45" cy="58" r="8" fill="#fff"/><circle cx="45" cy="58" r="4.5" fill="#f2b84b"/><circle cx="70" cy="52" r="4" fill="#2e7d32"/><circle cx="62" cy="49" r="3.5" fill="#a83d20"/></svg>`,
+      afang: `<svg viewBox="0 0 120 96" width="128" height="102" aria-hidden="true"><ellipse cx="60" cy="64" rx="42" ry="22" fill="#4f3e36"/><ellipse cx="60" cy="56" rx="37" ry="18" fill="#295f2e"/><circle cx="46" cy="53" r="8" fill="#7c4727"/><circle cx="70" cy="56" r="7.5" fill="#633519"/><circle cx="58" cy="61" r="4.5" fill="#d97528"/><circle cx="59" cy="48" r="4" fill="#438e46"/><circle cx="41" cy="60" r="3" fill="#438e46"/></svg>`,
+      efo: `<svg viewBox="0 0 120 96" width="128" height="102" aria-hidden="true"><ellipse cx="60" cy="63" rx="41" ry="22" fill="#5e4b43"/><ellipse cx="60" cy="56" rx="36" ry="18" fill="#a33327"/><path d="M35 55c8-8 16 2 24-5s18-4 26 5c-4 10-44 10-50 0Z" fill="#2e6e3e"/><circle cx="49" cy="51" r="5.5" fill="#783f22"/><circle cx="70" cy="57" r="5" fill="#e59a38"/></svg>`,
+      okra: `<svg viewBox="0 0 120 96" width="128" height="102" aria-hidden="true"><ellipse cx="60" cy="63" rx="41" ry="22" fill="#4a403a"/><ellipse cx="60" cy="56" rx="36" ry="18" fill="#5f9c3e"/><circle cx="45" cy="53" r="6" fill="#90c268"/><circle cx="45" cy="53" r="2.2" fill="#fff"/><circle cx="64" cy="49" r="5.5" fill="#90c268"/><circle cx="64" cy="49" r="2" fill="#fff"/><circle cx="74" cy="59" r="5.5" fill="#c94f2b"/><circle cx="53" cy="61" r="4.5" fill="#7c4727"/></svg>`,
+      granolaBowl: `<svg viewBox="0 0 120 96" width="128" height="102" aria-hidden="true"><ellipse cx="60" cy="59" rx="42" ry="24" fill="#d9d1c9"/><ellipse cx="60" cy="53" rx="38" ry="20" fill="#ffffff"/><circle cx="46" cy="46" r="7" fill="#c4243e"/><circle cx="57" cy="41" r="5" fill="#2e3159"/><circle cx="42" cy="57" r="4.5" fill="#2e3159"/><circle cx="65" cy="49" r="7.5" fill="#f7e8a9"/><circle cx="77" cy="55" r="7.5" fill="#f7e8a9"/><path d="M51 64c6 4 21 5 27-2-4-7-19-8-27 2Z" fill="#b7804c"/><circle cx="60" cy="62" r="2" fill="#7a4c25"/></svg>`,
+      salad: `<svg viewBox="0 0 120 96" width="128" height="102" aria-hidden="true"><ellipse cx="60" cy="60" rx="42" ry="22" fill="#ffffff"/><circle cx="46" cy="52" r="11" fill="#5da652"/><circle cx="66" cy="48" r="12" fill="#75bc5f"/><circle cx="76" cy="58" r="10" fill="#4f9446"/><circle cx="56" cy="60" r="9" fill="#90cf76"/><circle cx="51" cy="55" r="5" fill="#e54940"/><circle cx="68" cy="53" r="4.5" fill="#f49d29"/><circle cx="62" cy="63" r="3.5" fill="#f5d547"/></svg>`,
+      plantain: `<svg viewBox="0 0 120 96" width="128" height="102" aria-hidden="true"><ellipse cx="60" cy="62" rx="42" ry="20" fill="#fff"/><ellipse cx="44" cy="52" rx="14" ry="8" fill="#e89a2d" transform="rotate(-18 44 52)"/><ellipse cx="52" cy="61" rx="14" ry="8" fill="#d97f1d" transform="rotate(-8 52 61)"/><rect x="65" y="42" width="26" height="26" rx="8" fill="#e4804a"/><circle cx="75" cy="52" r="3" fill="#fff"/><circle cx="82" cy="58" r="2.8" fill="#558b2f"/></svg>`,
+      tigernut: `<svg viewBox="0 0 120 96" width="128" height="102" aria-hidden="true"><rect x="44" y="18" width="32" height="62" rx="10" fill="#dfd0b8"/><rect x="51" y="11" width="18" height="9" rx="3" fill="#c9959a"/><rect x="48" y="32" width="24" height="44" rx="6" fill="#f7eddc"/><ellipse cx="32" cy="70" rx="6" ry="5" fill="#a87c4f"/><ellipse cx="86" cy="72" rx="6.5" ry="5" fill="#92683e"/></svg>`,
+      zobo: `<svg viewBox="0 0 120 96" width="128" height="102" aria-hidden="true"><rect x="43" y="24" width="34" height="54" rx="9" fill="#6b0d1e"/><rect x="47" y="22" width="26" height="5" rx="2.5" fill="#9c2533"/><circle cx="46" cy="24" r="12" fill="#f39c2b"/><circle cx="46" cy="24" r="8.5" fill="#ffd27d"/><path d="M62 34c-4-7-12-5-14 2 6 3 12 2 14-2Z" fill="#3a8a47"/></svg>`,
+      yogurtDrink: `<svg viewBox="0 0 120 96" width="128" height="102" aria-hidden="true"><rect x="44" y="17" width="32" height="63" rx="11" fill="#ffffff" stroke="#d8cfc7" stroke-width="2"/><rect x="51" y="10" width="18" height="9" rx="3" fill="#7b111e"/><rect x="48" y="33" width="24" height="41" rx="7" fill="#f4eee9"/><rect x="44" y="45" width="32" height="14" fill="#c9959a" opacity="0.35"/></svg>`,
+      freshJuice: `<svg viewBox="0 0 120 96" width="128" height="102" aria-hidden="true"><rect x="34" y="28" width="28" height="50" rx="8" fill="#eb5f62"/><rect x="64" y="22" width="28" height="56" rx="8" fill="#f7c843"/><path d="M84 22l14-11 2 14-16-3Z" fill="#ffe17d"/><ellipse cx="48" cy="29" rx="12" ry="3.5" fill="#f79698"/><path d="M22 72l14-16 14 16H22Z" fill="#e54b54"/><path d="M22 72h28l-2 4H24l-2-4Z" fill="#3a8a47"/></svg>`,
+      smoothie: `<svg viewBox="0 0 120 96" width="128" height="102" aria-hidden="true"><rect x="43" y="27" width="34" height="51" rx="10" fill="#a23b6c"/><ellipse cx="60" cy="27" rx="17" ry="5" fill="#c96b96"/><path d="M62 27l10-16" stroke="#2e6e3e" stroke-width="4" stroke-linecap="round"/><circle cx="52" cy="48" r="3" fill="#fff" opacity="0.4"/><circle cx="67" cy="60" r="2.5" fill="#fff" opacity="0.35"/></svg>`,
+      combo: `<svg viewBox="0 0 120 96" width="128" height="102" aria-hidden="true"><rect x="18" y="34" width="54" height="40" rx="9" fill="#d9a374"/><rect x="23" y="39" width="44" height="30" rx="6" fill="#c97136"/><circle cx="37" cy="52" r="8" fill="#e59e39"/><circle cx="55" cy="55" r="7" fill="#3a8a47"/><rect x="78" y="22" width="24" height="52" rx="7" fill="#6b0d1e"/><rect x="83" y="16" width="14" height="7" rx="2.5" fill="#c9959a"/></svg>`,
+      sampler: `<svg viewBox="0 0 120 96" width="128" height="102" aria-hidden="true"><rect x="18" y="26" width="19" height="48" rx="6" fill="#e5d5bc"/><rect x="40" y="22" width="19" height="52" rx="6" fill="#6b0d1e"/><rect x="62" y="26" width="19" height="48" rx="6" fill="#f7f2ec" stroke="#d5cbc2"/><rect x="84" y="24" width="19" height="50" rx="6" fill="#eb5f62"/><rect x="22" y="20" width="11" height="6" rx="2" fill="#c9959a"/><rect x="44" y="16" width="11" height="6" rx="2" fill="#9c2533"/><rect x="66" y="20" width="11" height="6" rx="2" fill="#7b111e"/><rect x="88" y="18" width="11" height="6" rx="2" fill="#f7c843"/></svg>`,
+      mealPlan: `<svg viewBox="0 0 120 96" width="128" height="102" aria-hidden="true"><rect x="22" y="18" width="76" height="60" rx="10" fill="#fff" stroke="#c9959a" stroke-width="2.5"/><rect x="22" y="18" width="76" height="18" rx="10" fill="#7b111e"/><rect x="33" y="45" width="14" height="12" rx="3" fill="#e7f2e9"/><rect x="53" y="45" width="14" height="12" rx="3" fill="#fdf1e3"/><rect x="73" y="45" width="14" height="12" rx="3" fill="#f4e6e8"/><rect x="33" y="62" width="14" height="9" rx="3" fill="#f4e6e8"/><rect x="53" y="62" width="14" height="9" rx="3" fill="#e7f2e9"/></svg>`
+    };
+
+    /* ================= STATE ================= */
+    const LS_CART_KEY = "eru_food_corner_cart_v1";
+    const LS_PRICES_KEY = "eru_food_corner_preview_prices_v1";
+
+    let activeCategory = "All";
+    let searchTerm = "";
+    let fulfillmentMode = "Delivery";
+    let cart = JSON.parse(localStorage.getItem(LS_CART_KEY) || "[]");
+    let customPrices = JSON.parse(localStorage.getItem(LS_PRICES_KEY) || "null");
+
+    function getPrice(itemId, variant) {
+      if (customPrices && customPrices[itemId] && typeof customPrices[itemId][variant] === "number") {
+        return customPrices[itemId][variant];
+      }
+      const p = OWNER_PRICES[itemId]?.[variant];
+      return typeof p === "number" && p > 0 ? p : null;
+    }
+
+    function formatMoney(amount) {
+      if (amount === null || amount === undefined || isNaN(amount)) return null;
+      return `${STORE_CONFIG.currency}${Number(amount).toLocaleString("en-NG")}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function saveCart() {
+      localStorage.setItem(LS_CART_KEY, JSON.stringify(cart));
+    }
+
+    function anyPriceSet() {
+      return MENU_ITEMS.some(item => item.variants.some(v => getPrice(item.id, v) !== null));
+    }
+
+    /* ================= RENDER ================= */
+    function initHero() {
+      document.getElementById("yearNow").textContent = new Date().getFullYear();
+      if (STORE_CONFIG.heroBannerImage) {
+        const img = document.getElementById("heroBannerPhoto");
+        img.src = STORE_CONFIG.heroBannerImage;
+        img.style.display = "block";
+        document.getElementById("heroCollage").style.display = "none";
+      }
+    }
+
+    function renderFilterPills() {
+      const wrap = document.getElementById("filterPills");
+      wrap.innerHTML = CATEGORIES.map(cat =>
+        `<button type="button" class="pill ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>`
+      ).join("");
+      wrap.querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderFilterPills();
+          renderMenu();
+        });
+      });
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      const priceNotice = document.getElementById("priceNotice");
+      priceNotice.style.display = anyPriceSet() ? "none" : "flex";
+
+      const q = searchTerm.trim().toLowerCase();
+      const items = MENU_ITEMS.filter(item => {
+        const matchCat = activeCategory === "All" || item.category === activeCategory;
+        const matchQ = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty-state">No menu items matched "<strong>${escapeHtml(searchTerm)}</strong>". Try searching for rice, soup, tigernut, zobo, or smoothie.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => {
+        const defaultVar = item.variants[0];
+        const priceVal = getPrice(item.id, defaultVar);
+        const priceHtml = priceVal !== null
+          ? formatMoney(priceVal)
+          : `<span class="price-tbd">Price TBD</span>`;
+
+        const mediaHtml = item.image
+          ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />`
+          : (ILLUSTRATIONS[item.art] || "");
+
+        const tagsHtml = item.tags.map(t =>
+          `<span class="tag ${t.type === "allergen" ? "allergen" : t.type === "chilled" ? "chilled" : ""}">${escapeHtml(t.text)}</span>`
+        ).join("");
+
+        const optionsHtml = item.variants.map(v => {
+          const vp = getPrice(item.id, v);
+          return `<option value="${escapeHtml(v)}">${escapeHtml(v)}${vp !== null ? " — " + formatMoney(vp) : ""}</option>`;
+        }).join("");
+
+        return `
+          <article class="product-card" data-id="${item.id}">
+            <div class="product-media" style="background:${item.bg}">
+              ${item.featured ? `<span class="featured-tag">House Favorite</span>` : ""}
+              <span class="cat-tag">${escapeHtml(item.category)}</span>
+              ${mediaHtml}
+            </div>
+            <div class="product-body">
+              <div class="product-title-row">
+                <h3 class="product-name">${escapeHtml(item.name)}</h3>
+                <div class="product-price" id="price-${item.id}">${priceHtml}</div>
+              </div>
+              <p class="product-desc">${escapeHtml(item.desc)}</p>
+              <div class="dietary-tags">${tagsHtml}</div>
+              <div class="variant-row">
+                <label class="variant-label" for="var-${item.id}">Select Size / Option</label>
+                <select class="variant-select" id="var-${item.id}" data-item-id="${item.id}">
+                  ${optionsHtml}
+                </select>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-primary btn-sm add-cart-btn" data-item-id="${item.id}">
+                  + Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".variant-select").forEach(sel => {
+        sel.addEventListener("change", () => {
+          const id = sel.dataset.itemId;
+          const p = getPrice(id, sel.value);
+          document.getElementById(`price-${id}`).innerHTML = p !== null
+            ? formatMoney(p)
+            : `<span class="price-tbd">Price TBD</span>`;
+        });
+      });
+
+      grid.querySelectorAll(".add-cart-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.itemId;
+          const item = MENU_ITEMS.find(i => i.id === id);
+          const variant = document.getElementById(`var-${id}`).value;
+          addToCart(item, variant);
+        });
+      });
+    }
+
+    function renderZones() {
+      const zoneList = document.getElementById("zoneList");
+      const sel = document.getElementById("custZone");
+
+      zoneList.innerHTML = DELIVERY_ZONES.map(z => `
+        <div class="zone-item">
+          <span class="zone-name">${escapeHtml(z.name)}</span>
+          <span class="zone-meta">${escapeHtml(z.eta)} · ${z.fee !== null ? formatMoney(z.fee) : "Fee TBD"}</span>
+        </div>
+      `).join("");
+
+      sel.innerHTML = DELIVERY_ZONES.map(z =>
+        `<option value="${z.id}">${escapeHtml(z.name)} (${escapeHtml(z.eta)})${z.fee !== null ? " — " + formatMoney(z.fee) : ""}</option>`
+      ).join("");
+    }
+
+    function addToCart(item, variant) {
+      const existing = cart.find(c => c.id === item.id && c.variant === variant);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: item.id, name: item.name, variant, qty: 1 });
+      }
+      saveCart();
+      updateCartUI();
+      showToast(`Added ${item.name} (${variant}) to cart`);
+    }
+
+    function changeQty(idx, delta) {
+      if (!cart[idx]) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+      updateCartUI();
+    }
+
+    function calcTotals() {
+      let pricedSubtotal = 0;
+      let hasUnpriced = false;
+      cart.forEach(c => {
+        const p = getPrice(c.id, c.variant);
+        if (p !== null) {
+          pricedSubtotal += p * c.qty;
+        } else {
+          hasUnpriced = true;
+        }
+      });
+
+      const zoneId = document.getElementById("custZone").value;
+      const zone = DELIVERY_ZONES.find(z => z.id === zoneId) || DELIVERY_ZONES[0];
+      const deliveryFee = fulfillmentMode === "Delivery" ? zone.fee : 0;
+
+      return { pricedSubtotal, hasUnpriced, deliveryFee, zone };
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((acc, i) => acc + i.qty, 0);
+      document.getElementById("cartCount").textContent = totalCount;
+
+      const wrap = document.getElementById("cartItemsWrap");
+      const checkoutFields = document.getElementById("checkoutFields");
+
+      if (!cart.length) {
+        wrap.innerHTML = `<div class="empty-state" style="padding:32px 16px;">Your cart is empty.<br/>Tap <strong>+ Add to Cart</strong> on any meal or drink to begin.</div>`;
+        checkoutFields.style.display = "none";
+        document.getElementById("cartSubtotal").textContent = "—";
+        document.getElementById("cartDeliveryFee").textContent = "—";
+        document.getElementById("cartGrandTotal").textContent = "—";
+        return;
+      }
+
+      checkoutFields.style.display = "grid";
+      wrap.innerHTML = cart.map((item, idx) => {
+        const unitPrice = getPrice(item.id, item.variant);
+        const linePrice = unitPrice !== null ? formatMoney(unitPrice * item.qty) : "Price on request";
+        return `
+          <div class="cart-item">
+            <div>
+              <div class="cart-item-title">${escapeHtml(item.name)}</div>
+              <div class="cart-item-meta">${escapeHtml(item.variant)}</div>
+              <div class="cart-item-price">${linePrice}</div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)" aria-label="Decrease quantity">&minus;</button>
+              <span class="qty-val">${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="changeQty(${idx}, 1)" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const { pricedSubtotal, hasUnpriced, deliveryFee } = calcTotals();
+      const subEl = document.getElementById("cartSubtotal");
+      const delEl = document.getElementById("cartDeliveryFee");
+      const grandEl = document.getElementById("cartGrandTotal");
+      const delLine = document.getElementById("deliveryFeeLine");
+
+      if (pricedSubtotal > 0 && !hasUnpriced) {
+        subEl.textContent = formatMoney(pricedSubtotal);
+      } else if (pricedSubtotal > 0 && hasUnpriced) {
+        subEl.textContent = `${formatMoney(pricedSubtotal)} + TBD items`;
+      } else {
+        subEl.textContent = "Confirm on WhatsApp";
+      }
+
+      if (fulfillmentMode === "Pickup") {
+        delLine.style.display = "none";
+      } else {
+        delLine.style.display = "flex";
+        delEl.textContent = deliveryFee !== null ? formatMoney(deliveryFee) : "Confirm on WhatsApp";
+      }
+
+      if (pricedSubtotal > 0 && !hasUnpriced && (fulfillmentMode === "Pickup" || deliveryFee !== null)) {
+        grandEl.textContent = formatMoney(pricedSubtotal + (deliveryFee || 0));
+      } else if (pricedSubtotal > 0) {
+        grandEl.textContent = `${formatMoney(pricedSubtotal + (deliveryFee || 0))} + TBD`;
+      } else {
+        grandEl.textContent = "To be confirmed";
+      }
+    }
+
+    function buildOrderMessage() {
+      const name = document.getElementById("custName").value.trim();
+      const addr = document.getElementById("custAddress").value.trim();
+      const note = document.getElementById("custNote").value.trim();
+      const { pricedSubtotal, hasUnpriced, deliveryFee, zone } = calcTotals();
+
+      const lines = [
+        `Hello ${STORE_CONFIG.brandName}! I would like to place an order:`,
+        ""
+      ];
+      cart.forEach(c => {
+        const p = getPrice(c.id, c.variant);
+        const priceTxt = p !== null ? ` (${formatMoney(p * c.qty)})` : " (Price TBD)";
+        lines.push(`• ${c.qty}x ${c.name} — ${c.variant}${priceTxt}`);
+      });
+
+      lines.push("");
+      lines.push(`Fulfillment: ${fulfillmentMode}`);
+      if (fulfillmentMode === "Delivery") {
+        lines.push(`Area: ${zone.name} (${zone.eta})`);
+        if (addr) lines.push(`Address/Landmark: ${addr}`);
+        lines.push(`Delivery Fee: ${deliveryFee !== null ? formatMoney(deliveryFee) : "Please confirm"}`);
+      }
+      if (name) lines.push(`Name: ${name}`);
+      if (note) lines.push(`Notes: ${note}`);
+
+      if (pricedSubtotal > 0 && !hasUnpriced && (fulfillmentMode === "Pickup" || deliveryFee !== null)) {
+        lines.push(`Estimated Total: ${formatMoney(pricedSubtotal + (deliveryFee || 0))}`);
+      } else {
+        lines.push("Total: Please confirm final price & payment details.");
+      }
+
+      return lines.join("\n");
+    }
+
+    /* ================= DRAWER & MODAL EVENTS ================= */
+    const drawer = document.getElementById("cartDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    function openCart() {
+      drawer.classList.add("open");
+      backdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeCart() {
+      drawer.classList.remove("open");
+      backdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    backdrop.addEventListener("click", closeCart);
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("mobileNav").classList.toggle("open");
+    });
+    document.querySelectorAll("#mobileNav a").forEach(a => {
+      a.addEventListener("click", () => document.getElementById("mobileNav").classList.remove("open"));
+    });
+
+    document.getElementById("menuSearch").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderMenu();
+    });
+
+    document.querySelectorAll(".toggle-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        fulfillmentMode = btn.dataset.mode;
+        document.querySelectorAll(".toggle-opt").forEach(b => b.classList.toggle("active", b === btn));
+        const showAddr = fulfillmentMode === "Delivery";
+        document.getElementById("zoneFieldWrap").style.display = showAddr ? "block" : "none";
+        document.getElementById("addressFieldWrap").style.display = showAddr ? "block" : "none";
+        updateCartUI();
+      });
+    });
+    document.getElementById("custZone").addEventListener("change", updateCartUI);
+
+    document.getElementById("sendWhatsAppOrderBtn").addEventListener("click", () => {
+      if (!cart.length) {
+        showToast("Please add at least one item to your cart first.");
+        return;
+      }
+      const name = document.getElementById("custName").value.trim();
+      const addr = document.getElementById("custAddress").value.trim();
+      if (!name) {
+        showToast("Please enter your name.");
+        document.getElementById("custName").focus();
+        return;
+      }
+      if (fulfillmentMode === "Delivery" && !addr) {
+        showToast("Please enter your street or landmark.");
+        document.getElementById("custAddress").focus();
+        return;
+      }
+      const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(buildOrderMessage())}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    document.getElementById("copyOrderBtn").addEventListener("click", async () => {
+      if (!cart.length) {
+        showToast("Your cart is empty.");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(buildOrderMessage());
+        showToast("Order summary copied! Paste it in WhatsApp.");
+      } catch {
+        showToast("Could not copy automatically — please use Send on WhatsApp.");
+      }
+    });
+
+    // Bulk / Catering form
+    document.getElementById("cateringForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("catName").value.trim();
+      const type = document.getElementById("catType").value;
+      const date = document.getElementById("catDate").value;
+      const guests = document.getElementById("catGuests").value;
+      const notes = document.getElementById("catNotes").value.trim();
+
+      const msg = [
+        `Hello ${STORE_CONFIG.brandName}! I have a bulk/catering inquiry:`,
+        `• Name: ${name}`,
+        `• Type: ${type}`,
+        date ? `• Date: ${date}` : "",
+        guests ? `• Est. Portions/Bottles: ${guests}` : "",
+        notes ? `• Details: ${notes}` : ""
+      ].filter(Boolean).join("\n");
+
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
+
+    // Owner Price Setup Modal
+    const priceModal = document.getElementById("priceModal");
+    function openPriceModal() {
+      const container = document.getElementById("priceEditorRows");
+      const rows = [];
+      MENU_ITEMS.forEach(item => {
+        item.variants.forEach(v => {
+          const val = getPrice(item.id, v);
+          rows.push(`
+            <div class="price-editor-row">
+              <div><strong>${escapeHtml(item.name)}</strong><br/><span style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(v)}</span></div>
+              <input type="number" min="0" step="50" data-item="${item.id}" data-variant="${escapeHtml(v)}" placeholder="₦ price" value="${val ?? ""}" />
+            </div>
+          `);
+        });
+      });
+      container.innerHTML = rows.join("");
+      priceModal.classList.add("open");
+    }
+    function readPriceModalValues() {
+      const next = {};
+      document.querySelectorAll("#priceEditorRows input").forEach(inp => {
+        const id = inp.dataset.item;
+        const v = inp.dataset.variant;
+        const num = inp.value.trim() ? Number(inp.value.trim()) : null;
+        if (!next[id]) next[id] = {};
+        next[id][v] = num && num > 0 ? num : null;
+      });
+      return next;
+    }
+    document.getElementById("openPriceModalTop").addEventListener("click", openPriceModal);
+    document.getElementById("openPriceModalFooter").addEventListener("click", openPriceModal);
+    document.getElementById("closePriceModal").addEventListener("click", () => priceModal.classList.remove("open"));
+    priceModal.addEventListener("click", e => {
+      if (e.target === priceModal) priceModal.classList.remove("open");
+    });
+    document.getElementById("savePreviewPrices").addEventListener("click", () => {
+      customPrices = readPriceModalValues();
+      localStorage.setItem(LS_PRICES_KEY, JSON.stringify(customPrices));
+      renderMenu();
+      updateCartUI();
+      priceModal.classList.remove("open");
+      showToast("Preview prices applied!");
+    });
+    document.getElementById("copyPriceSnippet").addEventListener("click", async () => {
+      const obj = readPriceModalValues();
+      const snippet = `const OWNER_PRICES = ${JSON.stringify(obj, null, 2)};`;
+      try {
+        await navigator.clipboard.writeText(snippet);
+        showToast("OWNER_PRICES snippet copied!");
+      } catch {
+        showToast("Copy blocked by browser—please edit OWNER_PRICES directly in index.html.");
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Boot
+    initHero();
+    renderFilterPills();
+    renderZones();
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
