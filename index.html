@@ -1459,14 +1459,16 @@
 
     /* Circular brand logo (eru-logo.jpg) */
     .brand-logo-circle {
-      width: clamp(150px, 42vw, 240px);
+      width: clamp(225px, 63vw, 360px);
       height: auto;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
       object-fit: cover;
       background: #fff;
-      border: 4px solid var(--burgundy);
       box-shadow: var(--shadow-sm);
+    }
+    @media (max-width: 720px) {
+      .brand-logo-circle { display: block; margin-left: auto; margin-right: auto; }
     }
     .visually-hidden {
       position: absolute;
@@ -1544,7 +1546,7 @@
           </div>
 
           <div class="brand-logo-wrap" id="brandLogoWrap" hidden>
-            <img class="brand-logo-circle" id="brandLogoImg" alt="Eru Food Corner logo. Let's eat healthy, drink healthy." width="240" height="240" />
+            <img class="brand-logo-circle" id="brandLogoImg" alt="Eru Food Corner logo. Let's eat healthy, drink healthy." width="360" height="360" />
             <h1 class="visually-hidden">Eru Food Corner</h1>
             <p class="visually-hidden">Let's Eat Healthy, Drink Healthy</p>
           </div>
