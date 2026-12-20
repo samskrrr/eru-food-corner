@@ -1456,6 +1456,29 @@
     @media (max-width: 720px) {
       .field input, .field select, .field textarea { font-size: 16px; }
     }
+
+    /* Circular brand logo (eru-logo.jpg) */
+    .brand-logo-circle {
+      width: clamp(150px, 42vw, 240px);
+      height: auto;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+      border: 4px solid var(--burgundy);
+      box-shadow: var(--shadow-sm);
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
   </style>
 </head>
 <body>
@@ -1520,16 +1543,25 @@
             Delivering across Akure &amp; Ondo State
           </div>
 
-          <div class="brand-arc-wrap">
-            <!-- Signature dusty-rose cutlery motif -->
-            <svg class="brand-cutlery-deco" viewBox="0 0 80 76" fill="none" aria-hidden="true">
-              <path d="M16 14c-4 1-6 8-6 17 0 6 2 9 5 10v24h4V14h-3Z" fill="#c9959a"/>
-              <path d="M35 14v17c0 3 1.8 5 4 5.5V65h4V36.5c2.2-.5 4-2.5 4-5.5V14h-3v13h-1.8V14h-2.4v13H38V14h-3Z" fill="#c9959a"/>
-              <ellipse cx="64" cy="24" rx="9" ry="12" fill="#c9959a"/>
-              <rect x="62" y="34" width="4" height="31" rx="2" fill="#c9959a"/>
-            </svg>
-            <h1 class="hero-title">Eru Food Corner</h1>
-            <div class="hero-tagline">Let's Eat Healthy, Drink Healthy</div>
+          <div class="brand-logo-wrap" id="brandLogoWrap" hidden>
+            <img class="brand-logo-circle" id="brandLogoImg" alt="Eru Food Corner logo. Let's eat healthy, drink healthy." width="240" height="240" />
+            <h1 class="visually-hidden">Eru Food Corner</h1>
+            <p class="visually-hidden">Let's Eat Healthy, Drink Healthy</p>
+          </div>
+
+          <!-- Shown only until eru-logo.jpg is found -->
+          <div id="brandFallback">
+            <div class="brand-arc-wrap">
+              <!-- Signature dusty-rose cutlery motif -->
+              <svg class="brand-cutlery-deco" viewBox="0 0 80 76" fill="none" aria-hidden="true">
+                <path d="M16 14c-4 1-6 8-6 17 0 6 2 9 5 10v24h4V14h-3Z" fill="#c9959a"/>
+                <path d="M35 14v17c0 3 1.8 5 4 5.5V65h4V36.5c2.2-.5 4-2.5 4-5.5V14h-3v13h-1.8V14h-2.4v13H38V14h-3Z" fill="#c9959a"/>
+                <ellipse cx="64" cy="24" rx="9" ry="12" fill="#c9959a"/>
+                <rect x="62" y="34" width="4" height="31" rx="2" fill="#c9959a"/>
+              </svg>
+              <h1 class="hero-title">Eru Food Corner</h1>
+              <div class="hero-tagline">Let's Eat Healthy, Drink Healthy</div>
+            </div>
           </div>
 
           <p class="hero-desc">
@@ -2360,6 +2392,24 @@
       });
     }
 
+    function initBrandLogo() {
+      const exts = ["jpg", "JPG", "jpeg", "JPEG", "png", "PNG", "webp", "WEBP"];
+      const paths = [];
+      ["images/", ""].forEach(dir => exts.forEach(e => paths.push(dir + "eru-logo." + e)));
+      const attempt = n => {
+        if (n >= paths.length) return; // not found: the text version of the logo stays
+        const t = new Image();
+        t.onload = () => {
+          document.getElementById("brandLogoImg").src = paths[n];
+          document.getElementById("brandLogoWrap").hidden = false;
+          document.getElementById("brandFallback").hidden = true;
+        };
+        t.onerror = () => attempt(n + 1);
+        t.src = paths[n];
+      };
+      attempt(0);
+    }
+
     function initHero() {
       document.getElementById("yearNow").textContent = new Date().getFullYear();
       if (STORE_CONFIG.heroBannerImage) {
@@ -2845,6 +2895,7 @@
     // Boot
     initHero();
     initCollagePhotos();
+    initBrandLogo();
     renderFilterPills();
     renderZones();
     renderMenu();
