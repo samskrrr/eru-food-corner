@@ -1538,6 +1538,7 @@
     .form-row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     @media (max-width: 720px) { .form-row-2 { grid-template-columns: minmax(0, 1fr); } }
     .field input, .field select, .field textarea { min-width: 0; max-width: 100%; }
+    .variant-chosen { font-size: 0.8rem; color: var(--text-muted); margin-top: 6px; line-height: 1.4; }
   </style>
 </head>
 <body>
@@ -2148,14 +2149,30 @@
     "500ml Bottle": 2000
   },
   "creamy-yogurt": {
-    "Drinking Yogurt (plain, 500ml)": 2500,
-    "Drinking Yogurt (special, 500ml)": 4500,
-    "Greek Yogurt (sweetened, 500ml)": 4500,
-    "Greek Yogurt (sweetened, 1 Litre)": 9000,
-    "Greek Yogurt (unsweetened, 500ml)": 4500,
-    "Greek Yogurt (unsweetened, 1 Litre)": 9000,
-    "Greek Yogurt (strawberry flavor, 500ml)": 4500,
-    "Greek Yogurt (strawberry flavor, 1 Litre)": 9000
+    "Plain (500ml)": 2500,
+    "Special (500ml)": 4500
+  },
+  "greek-yogurt-vanilla": {
+    "Sweetened · 500ml": 4500,
+    "Sweetened · 1 Litre": 9000,
+    "Unsweetened · 500ml": 4500,
+    "Unsweetened · 1 Litre": 9000
+  },
+  "greek-yogurt-strawberry": {
+    "Sweetened · 500ml": 4500,
+    "Sweetened · 1 Litre": 9000,
+    "Unsweetened · 500ml": 4500,
+    "Unsweetened · 1 Litre": 9000
+  },
+  "greek-yogurt-chocolate": {
+    "Sweetened, with chocolate chips · 500ml": 5500,
+    "Sweetened, with chocolate chips · 1 Litre": 11000,
+    "Sweetened, without chocolate chips · 500ml": 4500,
+    "Sweetened, without chocolate chips · 1 Litre": 9000,
+    "Unsweetened, with chocolate chips · 500ml": 5500,
+    "Unsweetened, with chocolate chips · 1 Litre": 11000,
+    "Unsweetened, without chocolate chips · 500ml": 4500,
+    "Unsweetened, without chocolate chips · 1 Litre": 9000
   },
   "fresh-juice": {
     "Watermelon (500ml)": 3500,
@@ -2324,24 +2341,51 @@
       },
       {
         id: "creamy-yogurt",
-        name: "Creamy Homemade Yogurt",
+        name: "Drinking Yogurt",
         category: "Chilled Drinks",
         featured: false,
-        desc: "Chilled homemade yogurt: smooth drinking yogurt (plain or special) and thick Greek yogurt (sweetened, unsweetened or strawberry).",
+        desc: "Smooth, chilled homemade drinking yogurt in 500ml bottles. Choose plain or special.",
         tags: [{ text: "Contains Dairy", type: "allergen" }, { text: "Keep Chilled", type: "chilled" }],
-        variants: [
-          "Drinking Yogurt (plain, 500ml)",
-          "Drinking Yogurt (special, 500ml)",
-          "Greek Yogurt (sweetened, 500ml)",
-          "Greek Yogurt (sweetened, 1 Litre)",
-          "Greek Yogurt (unsweetened, 500ml)",
-          "Greek Yogurt (unsweetened, 1 Litre)",
-          "Greek Yogurt (strawberry flavor, 500ml)",
-          "Greek Yogurt (strawberry flavor, 1 Litre)"
-        ],
+        variants: ["Plain (500ml)", "Special (500ml)"],
         bg: "linear-gradient(135deg, #f4f2ef, #e8e2dd)",
         art: "yogurtDrink",
         image: "images/creamy-yogurt.JPEG"
+      },
+      {
+        id: "greek-yogurt-vanilla",
+        name: "Greek Yogurt (Vanilla)",
+        category: "Chilled Drinks",
+        featured: false,
+        desc: "Thick, creamy vanilla Greek yogurt, sweetened or unsweetened.",
+        tags: [{ text: "Contains Dairy", type: "allergen" }, { text: "Keep Chilled", type: "chilled" }],
+        variants: ["Sweetened · 500ml", "Sweetened · 1 Litre", "Unsweetened · 500ml", "Unsweetened · 1 Litre"],
+        bg: "linear-gradient(135deg, #f4f2ef, #e8e2dd)",
+        art: "yogurtDrink",
+        image: "images/greek-yogurt-vanilla.JPEG"
+      },
+      {
+        id: "greek-yogurt-strawberry",
+        name: "Greek Yogurt (Strawberry)",
+        category: "Chilled Drinks",
+        featured: false,
+        desc: "Thick, creamy strawberry Greek yogurt, sweetened or unsweetened.",
+        tags: [{ text: "Contains Dairy", type: "allergen" }, { text: "Keep Chilled", type: "chilled" }],
+        variants: ["Sweetened · 500ml", "Sweetened · 1 Litre", "Unsweetened · 500ml", "Unsweetened · 1 Litre"],
+        bg: "linear-gradient(135deg, #f4f2ef, #e8e2dd)",
+        art: "yogurtDrink",
+        image: "images/greek-yogurt-strawberry.JPEG"
+      },
+      {
+        id: "greek-yogurt-chocolate",
+        name: "Greek Yogurt (Chocolate)",
+        category: "Chilled Drinks",
+        featured: false,
+        desc: "Thick, creamy chocolate Greek yogurt, sweetened or unsweetened, with or without chocolate chips.",
+        tags: [{ text: "Contains Dairy", type: "allergen" }, { text: "Keep Chilled", type: "chilled" }],
+        variants: ["Sweetened, with chocolate chips · 500ml", "Sweetened, with chocolate chips · 1 Litre", "Sweetened, without chocolate chips · 500ml", "Sweetened, without chocolate chips · 1 Litre", "Unsweetened, with chocolate chips · 500ml", "Unsweetened, with chocolate chips · 1 Litre", "Unsweetened, without chocolate chips · 500ml", "Unsweetened, without chocolate chips · 1 Litre"],
+        bg: "linear-gradient(135deg, #f4f2ef, #e8e2dd)",
+        art: "yogurtDrink",
+        image: "images/greek-yogurt-chocolate.JPEG"
       },
       {
         id: "fresh-juice",
@@ -2778,10 +2822,16 @@
           `<span class="tag ${t.type === "allergen" ? "allergen" : t.type === "chilled" ? "chilled" : ""}">${escapeHtml(t.text)}</span>`
         ).join("");
 
-        const optionsHtml = item.variants.map(v => {
+        const groups = [];
+        item.variants.forEach(v => {
+          const [first, size] = v.split(" · ");
+          const heading = size ? first : "";
+          let group = groups.find(g => g.heading === heading);
+          if (!group) { group = { heading, html: "" }; groups.push(group); }
           const vp = getPrice(item.id, v);
-          return `<option value="${escapeHtml(v)}">${escapeHtml(v)}${vp !== null ? " — " + formatMoney(vp) : ""}</option>`;
-        }).join("");
+          group.html += `<option value="${escapeHtml(v)}">${escapeHtml(size || v)}${vp !== null ? " — " + formatMoney(vp) : ""}</option>`;
+        });
+        const optionsHtml = groups.map(g => g.heading ? `<optgroup label="${escapeHtml(g.heading)}">${g.html}</optgroup>` : g.html).join("");
 
         return `
           <article class="product-card" data-id="${item.id}">
@@ -2802,6 +2852,7 @@
                 <select class="variant-select" id="var-${item.id}" data-item-id="${item.id}">
                   ${optionsHtml}
                 </select>
+                ${defaultVar.includes(" · ") ? `<p class="variant-chosen">Selected: ${escapeHtml(defaultVar)}</p>` : ""}
               </div>
               <div class="card-actions">
                 <button type="button" class="btn btn-primary btn-sm add-cart-btn" data-item-id="${item.id}">
@@ -2833,6 +2884,10 @@
       });
 
       grid.querySelectorAll(".variant-select").forEach(sel => {
+        sel.addEventListener("change", () => {
+          const chosen = sel.parentElement.querySelector(".variant-chosen");
+          if (chosen) chosen.textContent = "Selected: " + sel.value;
+        });
         sel.addEventListener("change", () => {
           const id = sel.dataset.itemId;
           const p = getPrice(id, sel.value);
