@@ -2148,8 +2148,14 @@
     "500ml Bottle": 2000
   },
   "creamy-yogurt": {
-    "500ml Bottle": 4500,
-    "1 Litre Bottle": 9000
+    "Drinking Yogurt (plain, 500ml)": 2500,
+    "Drinking Yogurt (special, 500ml)": 4500,
+    "Greek Yogurt (sweetened, 500ml)": 4500,
+    "Greek Yogurt (sweetened, 1 Litre)": 9000,
+    "Greek Yogurt (unsweetened, 500ml)": 4500,
+    "Greek Yogurt (unsweetened, 1 Litre)": 9000,
+    "Greek Yogurt (strawberry flavor, 500ml)": 4500,
+    "Greek Yogurt (strawberry flavor, 1 Litre)": 9000
   },
   "fresh-juice": {
     "Watermelon (500ml)": 3500,
@@ -2175,10 +2181,10 @@
 
     const CATEGORIES = [
       "All",
+      "Chilled Drinks",
       "Healthy Rice",
       "Soups",
       "Side Dishes",
-      "Chilled Drinks",
       "Combos & Plans"
     ];
 
@@ -2321,9 +2327,18 @@
         name: "Creamy Homemade Yogurt",
         category: "Chilled Drinks",
         featured: false,
-        desc: "Thick, lightly sweetened chilled yogurt crafted for gut health and smooth refreshment.",
+        desc: "Chilled homemade yogurt: smooth drinking yogurt (plain or special) and thick Greek yogurt (sweetened, unsweetened or strawberry).",
         tags: [{ text: "Contains Dairy", type: "allergen" }, { text: "Keep Chilled", type: "chilled" }],
-        variants: ["500ml Bottle", "1 Litre Bottle"],
+        variants: [
+          "Drinking Yogurt (plain, 500ml)",
+          "Drinking Yogurt (special, 500ml)",
+          "Greek Yogurt (sweetened, 500ml)",
+          "Greek Yogurt (sweetened, 1 Litre)",
+          "Greek Yogurt (unsweetened, 500ml)",
+          "Greek Yogurt (unsweetened, 1 Litre)",
+          "Greek Yogurt (strawberry flavor, 500ml)",
+          "Greek Yogurt (strawberry flavor, 1 Litre)"
+        ],
         bg: "linear-gradient(135deg, #f4f2ef, #e8e2dd)",
         art: "yogurtDrink",
         image: "images/creamy-yogurt.JPEG"
@@ -2709,6 +2724,11 @@
       }
     }
 
+    function removeOutdatedCartItems() {
+      const valid = cart.filter(c => MENU_ITEMS.some(i => i.id === c.id && i.variants.includes(c.variant)));
+      if (valid.length !== cart.length) { cart = valid; saveCart(); }
+    }
+
     function renderFilterPills() {
       const wrap = document.getElementById("filterPills");
       wrap.innerHTML = CATEGORIES.map(cat =>
@@ -2736,7 +2756,7 @@
           item.desc.toLowerCase().includes(q) ||
           item.category.toLowerCase().includes(q);
         return matchCat && matchQ;
-      });
+      }).sort((a, b) => CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category)); // same order as the category buttons
 
       if (!items.length) {
         grid.innerHTML = `<div class="empty-state">No menu items matched "<strong>${escapeHtml(searchTerm)}</strong>". Try searching for rice, soup, tigernut, zobo, or smoothie.</div>`;
@@ -3191,6 +3211,7 @@
     initHero();
     initCollagePhotos();
     initBrandLogo();
+    removeOutdatedCartItems();
     renderFilterPills();
     renderZones();
     renderMenu();
