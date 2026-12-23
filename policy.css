@@ -37,6 +37,7 @@
 }
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -340,7 +341,7 @@ button, input, select, textarea {
 }
 .policy-layout {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 260px minmax(0, 1fr);
   gap: 32px;
   align-items: start;
 }
@@ -392,6 +393,7 @@ button, input, select, textarea {
 /* Article Content */
 .policy-article {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* lets wide tables scroll inside their box instead of widening the page */
   gap: 24px;
   min-width: 0;
 }
@@ -760,7 +762,7 @@ code {
 
 /* Responsive */
 @media (max-width: 960px) {
-  .policy-layout { grid-template-columns: 1fr; }
+  .policy-layout { grid-template-columns: minmax(0, 1fr); }
   .policy-sidebar { position: static; grid-template-columns: 1fr 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
