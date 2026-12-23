@@ -1502,6 +1502,37 @@
     .product-card[data-stock="sold_out"] .variant-select,
     .product-card[data-stock="sold_out"] .product-price { opacity: 0.55; }
     .add-cart-btn:disabled { background: #9a8e8f; box-shadow: none; cursor: not-allowed; transform: none; }
+
+    /* Delivery & pickup time slots */
+    .slots-wrap { margin-top: 28px; scroll-margin-top: 90px; }
+    .slots-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: clamp(18px, 4vw, 28px); box-shadow: var(--shadow-sm); }
+    .slots-card h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; color: var(--burgundy); margin-bottom: 4px; }
+    .slots-sub { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 14px; }
+    .slot-days { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none; }
+    .slot-days::-webkit-scrollbar { display: none; }
+    .slot-day { flex: none; padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface); font-weight: 600; font-size: 0.88rem; cursor: pointer; white-space: nowrap; }
+    .slot-day.active { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+    .slot-day:disabled { opacity: 0.45; cursor: not-allowed; }
+    .slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 12px; }
+    .slot-tile { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 14px; border-radius: var(--radius-md); border: 1.5px solid var(--border); background: var(--cream-bg); cursor: pointer; font: inherit; color: inherit; }
+    .slot-tile:hover:not(:disabled) { border-color: var(--burgundy-soft); }
+    .slot-tile[aria-pressed="true"] { border-color: var(--burgundy); background: var(--blush-light); box-shadow: 0 0 0 2px var(--burgundy) inset; }
+    .slot-tile:disabled { opacity: 0.55; cursor: not-allowed; }
+    .slot-tile-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .slot-time { font-weight: 700; font-size: 0.98rem; }
+    .slot-meta { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+    .slot-badge { font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .slot-badge.open { background: var(--herb-light); color: var(--herb); }
+    .slot-badge.soon { background: var(--citrus-light); color: #9e560d; }
+    .slot-badge.closed { background: #ece6e4; color: #5b4d4d; }
+    .slot-badge.chosen { background: var(--burgundy); color: #fff; }
+    .slots-note { font-size: 0.82rem; color: var(--text-muted); margin-top: 14px; }
+    .slots-note a { color: var(--burgundy); text-decoration: underline; }
+    .terms-note { font-size: 0.75rem; color: var(--text-muted); text-align: center; margin-top: 8px; line-height: 1.5; }
+    .terms-note a { text-decoration: underline; }
+    .footer-bottom { flex-wrap: wrap; gap: 8px 20px; }
+    .footer-policies { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .footer-policies a { color: inherit; opacity: 0.85; text-decoration: underline; text-underline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -1809,6 +1840,16 @@
           </div>
         </div>
       </div>
+      <div class="container slots-wrap" id="time-slots">
+        <div class="slots-card">
+          <h3>Delivery &amp; Pickup Time Slots</h3>
+          <p class="slots-sub">Pick a day, then tap a time window. It is attached to your cart automatically. <strong id="slotClock"></strong></p>
+          <div class="slot-days" id="slotDays" role="group" aria-label="Choose a day"></div>
+          <div class="slot-grid" id="slotGrid"></div>
+          <p class="slots-note" id="slotNote"></p>
+          <p class="slots-note">See the full <a href="delivery-policy.html#time-slots">Delivery &amp; Time Slots Policy</a>.</p>
+        </div>
+      </div>
     </section>
 
     <!-- Bulk / Event / Meal Prep Catering -->
@@ -1885,7 +1926,9 @@
             <li><a href="#menu">Full Menu</a></li>
             <li><a href="#why-us">Freshness &amp; Storage</a></li>
             <li><a href="#delivery">Delivery Areas</a></li>
+            <li><a href="#time-slots">Delivery Time Slots</a></li>
             <li><a href="#catering">Bulk &amp; Event Catering</a></li>
+            <li><a href="policies.html">Policies &amp; Info</a></li>
           </ul>
         </div>
 
@@ -1902,6 +1945,13 @@
 
       <div class="footer-bottom">
         <span>&copy; <span id="yearNow"></span> Eru Food Corner. All rights reserved.</span>
+        <nav class="footer-policies" aria-label="Policies">
+          <a href="terms.html">Terms</a>
+          <a href="privacy-policy.html">Privacy</a>
+          <a href="refund-policy.html">Refunds</a>
+          <a href="delivery-policy.html">Delivery</a>
+          <a href="allergens-food-safety.html">Allergens &amp; Food Safety</a>
+        </nav>
       </div>
     </div>
   </footer>
@@ -1943,6 +1993,15 @@
           <input type="text" id="custAddress" placeholder="e.g. Beside First Bank, Alagbaka" />
         </div>
 
+        <div class="field" id="schedFields">
+          <label for="schedDate" id="schedDateLabel">Delivery Day *</label>
+          <select id="schedDate"></select>
+        </div>
+        <div class="field" id="schedSlotField">
+          <label for="schedSlot" id="schedSlotLabel">Time Slot *</label>
+          <select id="schedSlot"></select>
+        </div>
+
         <div class="field">
           <label for="custNote">Special Notes (Spice level, sugar preference, allergies)</label>
           <textarea id="custNote" placeholder="e.g. Light pepper, unsweetened zobo, no dairy"></textarea>
@@ -1969,6 +2028,7 @@
       <button type="button" class="btn btn-outline btn-sm" id="copyOrderBtn" style="width:100%;">
         Copy Order Summary
       </button>
+      <p class="terms-note">By sending your order you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms</a>, <a href="refund-policy.html" target="_blank" rel="noopener">Refund Policy</a> and <a href="delivery-policy.html" target="_blank" rel="noopener">Delivery Policy</a>.</p>
     </div>
   </aside>
 
@@ -1995,11 +2055,13 @@
   <div class="toast" id="toast"></div>
 
   <script src="supabase-config.js"></script>
+  <script src="site-config.js"></script>
   <script>
     /* =====================================================================
        EASY CONFIGURATION — EDIT YOUR BUSINESS DETAILS, AREAS & PRICES HERE
        ===================================================================== */
-    const STORE_CONFIG = {
+    const SITE_CFG = window.ERU_SITE_CONFIG || {};
+    const STORE_CONFIG_FALLBACK = {
       brandName: "Eru Food Corner",
       tagline: "Let's Eat Healthy, Drink Healthy",
       whatsappNumber: "2347036600869", // Country code + number without '+'
@@ -2011,9 +2073,11 @@
       // Optional: save your banner photo in the same folder and set e.g. "banner.jpg"
       heroBannerImage: "images/banner.jpg"
     };
+    // Real values come from site-config.js (shared with the policy pages)
+    const STORE_CONFIG = Object.assign({}, STORE_CONFIG_FALLBACK, SITE_CFG.STORE_CONFIG || {});
 
     // Set any delivery fee number (e.g. 1500), or leave null until you finalize rates
-    const DELIVERY_ZONES = [
+    const DELIVERY_ZONES_FALLBACK = [
       { id: "alagbaka", name: "Alagbaka", eta: "Akure", fee: 2500 },
       { id: "ijapo", name: "Ijapo Estate", eta: "Akure", fee: 2500 },
       { id: "futa-south", name: "FUTA South Gate", eta: "Akure", fee: 2000 },
@@ -2026,6 +2090,7 @@
       { id: "owo", name: "Owo", eta: "Scheduled / Waybill", fee: null },
       { id: "other", name: "Other Ondo State Area", eta: "Confirm on WhatsApp", fee: null }
     ];
+    const DELIVERY_ZONES = SITE_CFG.DELIVERY_ZONES || DELIVERY_ZONES_FALLBACK;
 
     /* QUICK PRICE LIST: Replace `null` with your Naira price (e.g. 3500) */
     const OWNER_PRICES = {
@@ -2477,6 +2542,144 @@
       } catch (e) { /* offline: keep what is on screen */ }
     }
 
+    /* ---------- Delivery & pickup time slots (settings live in site-config.js) ---------- */
+    const SLOTS = SITE_CFG.DELIVERY_SLOTS || [];
+    const SCHEDULE_ON = SLOTS.length > 0 && typeof SITE_CFG.getLagosNowParts === "function";
+    const DAYS_AHEAD = (SITE_CFG.SCHEDULE_NOTES && SITE_CFG.SCHEDULE_NOTES.daysAhead) || 6;
+    let schedule = { date: "", slotId: "" };
+
+    /* SCHEDULE START */
+    function slotStartMinutes(slot) {
+      const m = /(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(slot.window || "");
+      if (!m) return 0;
+      let h = Number(m[1]) % 12;
+      if (m[3].toUpperCase() === "PM") h += 12;
+      return h * 60 + Number(m[2]);
+    }
+
+    function readableDay(ymd) {
+      const [y, mo, d] = ymd.split("-").map(Number);
+      return new Date(Date.UTC(y, mo - 1, d, 12)).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+    }
+
+    function dayName(offset, ymd) {
+      return offset === 0 ? "Today" : offset === 1 ? "Tomorrow" : readableDay(ymd);
+    }
+
+    function slotState(slot, offset, now, outside) {
+      if (outside) {
+        // Ondo Town, Owo and other Ondo State areas: scheduled dispatch / waybill, at least 24 hours ahead
+        if (/metropolis only/i.test(slot.availability || "")) return { ok: false, cls: "closed", badge: "Akure only", detail: "Not available for this area" };
+        if (offset * 1440 + slotStartMinutes(slot) - now.minutesOfDay < 1440) return { ok: false, cls: "closed", badge: "24h notice", detail: "Needs at least 24 hours' notice" };
+        return { ok: true, cls: "open", badge: "Available", detail: "Scheduled dispatch / waybill" };
+      }
+      if (offset === 0) {
+        const st = SITE_CFG.getSlotStatusForToday(slot, now);
+        if (st.state === "closed") return { ok: false, cls: "closed", badge: "Closed today", detail: "Cutoff " + slot.cutoffText };
+        return { ok: true, cls: st.state === "soon" ? "soon" : "open", badge: st.state === "soon" ? st.badge : "Open", detail: "Order by " + slot.cutoffText.replace(/ same day$/i, "") };
+      }
+      return { ok: true, cls: "open", badge: "Open", detail: "Available to book" };
+    }
+    /* SCHEDULE END */
+
+    function outsideAkure() {
+      if (fulfillmentMode !== "Delivery") return false;
+      const sel = document.getElementById("custZone");
+      const zone = DELIVERY_ZONES.find(z => z.id === (sel && sel.value));
+      return !!zone && zone.fee === null;
+    }
+
+    function chosenSlot() { return SLOTS.find(s => s.id === schedule.slotId) || null; }
+
+    function scheduleSummary() {
+      const slot = chosenSlot();
+      if (!slot || !schedule.date) return "";
+      const now = SITE_CFG.getLagosNowParts();
+      const off = Math.round((Date.parse(schedule.date) - Date.parse(now.ymd)) / 86400000);
+      const day = off === 0 ? "Today (" + readableDay(schedule.date) + ")" : off === 1 ? "Tomorrow (" + readableDay(schedule.date) + ")" : readableDay(schedule.date);
+      return day + ", " + slot.label + " (" + slot.window + ")";
+    }
+
+    function renderSchedule() {
+      const wrap = document.getElementById("time-slots");
+      const fields = [document.getElementById("schedFields"), document.getElementById("schedSlotField")];
+      if (!SCHEDULE_ON) {
+        if (wrap) wrap.style.display = "none";
+        fields.forEach(f => { if (f) f.style.display = "none"; });
+        return;
+      }
+      const now = SITE_CFG.getLagosNowParts();
+      const outside = outsideAkure();
+      const days = [];
+      for (let i = 0; i <= DAYS_AHEAD; i++) {
+        const states = SLOTS.map(s => slotState(s, i, now, outside));
+        days.push({ offset: i, ymd: SITE_CFG.addDaysYMD(now.ymd, i), states, anyOk: states.some(x => x.ok) });
+      }
+      const day = days.find(d => d.ymd === schedule.date && d.anyOk) || days.find(d => d.anyOk) || days[0];
+      schedule.date = day.ymd;
+      const idx = SLOTS.findIndex(s => s.id === schedule.slotId);
+      if (idx < 0 || !day.states[idx].ok) schedule.slotId = "";
+
+      const label = fulfillmentMode === "Pickup" ? "Pickup" : outside ? "Dispatch" : "Delivery";
+      document.getElementById("schedDateLabel").textContent = label + " Day *";
+      document.getElementById("schedSlotLabel").textContent = label + " Time Slot *";
+
+      document.getElementById("slotClock").textContent = "Akure time now: " + SITE_CFG.formatClock12(now.hour, now.minute) + " " + ((SITE_CFG.SCHEDULE_NOTES && SITE_CFG.SCHEDULE_NOTES.timezoneLabel) || "WAT");
+
+      document.getElementById("slotDays").innerHTML = days.map(d =>
+        `<button type="button" class="slot-day${d.ymd === schedule.date ? " active" : ""}" data-ymd="${d.ymd}"${d.anyOk ? "" : " disabled"}>${escapeHtml(dayName(d.offset, d.ymd))}</button>`
+      ).join("");
+
+      document.getElementById("slotGrid").innerHTML = SLOTS.map((s, i) => {
+        const st = day.states[i];
+        const sel = s.id === schedule.slotId;
+        return `<button type="button" class="slot-tile" data-slot="${escapeHtml(s.id)}" aria-pressed="${sel}"${st.ok ? "" : " disabled"}>
+          <span class="slot-tile-top"><strong>${escapeHtml(s.label)}</strong><span class="slot-badge ${sel ? "chosen" : st.cls}">${escapeHtml(sel ? "Selected" : st.badge)}</span></span>
+          <span class="slot-time">${escapeHtml(s.window)}</span>
+          <span class="slot-meta">${escapeHtml(st.detail)}</span>
+          <span class="slot-meta">${escapeHtml(s.bestFor)}</span>
+        </button>`;
+      }).join("");
+
+      const notes = SITE_CFG.SCHEDULE_NOTES || {};
+      document.getElementById("slotNote").textContent = outside ? (notes.waybillNotice || "") : fulfillmentMode === "Pickup" ? (notes.pickupNotice || "") : "Times are Akure time (WAT). Cutoffs apply to same-day orders; slots are confirmed once we reply on WhatsApp.";
+
+      const dateSel = document.getElementById("schedDate");
+      dateSel.innerHTML = days.map(d => `<option value="${d.ymd}"${d.anyOk ? "" : " disabled"}>${escapeHtml(dayName(d.offset, d.ymd) + (d.offset < 2 ? " (" + readableDay(d.ymd) + ")" : ""))}</option>`).join("");
+      dateSel.value = schedule.date;
+      const slotSel = document.getElementById("schedSlot");
+      slotSel.innerHTML = '<option value="">Choose a time</option>' + SLOTS.map((s, i) =>
+        `<option value="${escapeHtml(s.id)}"${day.states[i].ok ? "" : " disabled"}>${escapeHtml(s.label + " · " + s.window + (day.states[i].ok ? "" : " (unavailable)"))}</option>`
+      ).join("");
+      slotSel.value = schedule.slotId;
+    }
+
+    function validateSchedule() {
+      if (!SCHEDULE_ON) return { ok: true };
+      const had = schedule.slotId;
+      renderSchedule();
+      if (schedule.slotId) return { ok: true };
+      return { ok: false, msg: had ? "That time slot is no longer available. Please choose another." : "Please choose a " + (fulfillmentMode === "Pickup" ? "pickup" : "delivery") + " time slot." };
+    }
+
+    function wireSchedule() {
+      document.getElementById("slotDays").addEventListener("click", e => {
+        const b = e.target.closest(".slot-day");
+        if (!b || b.disabled) return;
+        schedule.date = b.dataset.ymd;
+        renderSchedule();
+      });
+      document.getElementById("slotGrid").addEventListener("click", e => {
+        const b = e.target.closest(".slot-tile");
+        if (!b || b.disabled) return;
+        schedule.slotId = b.dataset.slot;
+        renderSchedule();
+        showToast("Time slot added to your cart: " + scheduleSummary());
+      });
+      document.getElementById("schedDate").addEventListener("change", e => { schedule.date = e.target.value; renderSchedule(); });
+      document.getElementById("schedSlot").addEventListener("change", e => { schedule.slotId = e.target.value; renderSchedule(); });
+    }
+
     function initHero() {
       document.getElementById("yearNow").textContent = new Date().getFullYear();
       if (STORE_CONFIG.heroBannerImage) {
@@ -2786,6 +2989,7 @@
 
       lines.push("");
       lines.push(`Fulfillment: ${fulfillmentMode}`);
+      if (SCHEDULE_ON && chosenSlot()) lines.push(`${fulfillmentMode === "Pickup" ? "Pickup" : outsideAkure() ? "Dispatch" : "Delivery"} slot: ${scheduleSummary()}`);
       if (fulfillmentMode === "Delivery") {
         lines.push(`Area: ${zone.name} (${zone.eta})`);
         if (addr) lines.push(`Address/Landmark: ${addr}`);
@@ -2807,6 +3011,7 @@
     const drawer = document.getElementById("cartDrawer");
     const backdrop = document.getElementById("drawerBackdrop");
     function openCart() {
+      renderSchedule();
       drawer.classList.add("open");
       backdrop.classList.add("open");
       document.body.style.overflow = "hidden";
@@ -2841,9 +3046,10 @@
         document.getElementById("zoneFieldWrap").style.display = showAddr ? "block" : "none";
         document.getElementById("addressFieldWrap").style.display = showAddr ? "block" : "none";
         updateCartUI();
+        renderSchedule();
       });
     });
-    document.getElementById("custZone").addEventListener("change", updateCartUI);
+    document.getElementById("custZone").addEventListener("change", () => { updateCartUI(); renderSchedule(); });
 
     document.getElementById("sendWhatsAppOrderBtn").addEventListener("click", () => {
       if (!cart.length) {
@@ -2860,6 +3066,12 @@
       if (fulfillmentMode === "Delivery" && !addr) {
         showToast("Please enter your street or landmark.");
         document.getElementById("custAddress").focus();
+        return;
+      }
+      const sched = validateSchedule();
+      if (!sched.ok) {
+        showToast(sched.msg);
+        document.getElementById("schedSlot").focus();
         return;
       }
       const soldOut = cart.filter(c => stockOf(c.id) === "sold_out");
@@ -2978,6 +3190,9 @@
     renderZones();
     renderMenu();
     updateCartUI();
+    wireSchedule();
+    renderSchedule();
+    setInterval(renderSchedule, 60000);
     loadStock();
     setInterval(loadStock, 60000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) loadStock(); });
