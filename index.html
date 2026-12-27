@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Eru Food Corner — Let's Eat Healthy, Drink Healthy | Akure, Ondo State</title>
   <meta name="description" content="Eru Food Corner serves fresh, healthy meals (rice bowls, Afang & vegetable soups, granola bowls, sides) and chilled natural drinks (tigernut, zobo, yogurt, fresh juices & smoothies) delivered across Akure and Ondo State." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Eru Food Corner" />
+  <meta property="og:title" content="Eru Food Corner | Healthy meals &amp; drinks in Akure" />
+  <meta property="og:description" content="Fresh rice bowls, soups, sides, yogurt, tigernut, zobo and smoothies. Order for delivery or pickup in Akure." />
+  <meta property="og:url" content="https://samskrrr.github.io/eru-food-corner/" />
+  <meta property="og:image" content="https://samskrrr.github.io/eru-food-corner/share-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1539,9 +1548,12 @@
     @media (max-width: 720px) { .form-row-2 { grid-template-columns: minmax(0, 1fr); } }
     .field input, .field select, .field textarea { min-width: 0; max-width: 100%; }
     .variant-chosen { font-size: 0.8rem; color: var(--text-muted); margin-top: 6px; line-height: 1.4; }
+    .shop-banner { background: #3b2a2c; color: #fff; text-align: center; font-weight: 600; font-size: 0.92rem; padding: 10px 16px; }
+    .shop-banner[hidden] { display: none; }
   </style>
 </head>
 <body>
+  <div class="shop-banner" id="shopBanner" role="status" hidden></div>
 
   <!-- Top Strip -->
   <div class="topbar">
@@ -2018,7 +2030,7 @@
     <div class="drawer-footer">
       <div class="total-line">
         <span>Items Subtotal</span>
-        <strong id="cartSubtotal">Price TBD</strong>
+        <strong id="cartSubtotal">Price on request</strong>
       </div>
       <div class="total-line" id="deliveryFeeLine">
         <span>Delivery Fee</span>
@@ -2188,7 +2200,8 @@
     "Meal + 500ml Drink": null
   },
   "drink-sampler": {
-    "4 × 500ml Pack": null
+    "With Fresh Juice": null,
+    "With Smoothie": null
   },
   "weekly-plan": {
     "5 Weekday Lunches": null,
@@ -2428,9 +2441,9 @@
         name: "4-Bottle Drink Sampler Pack",
         category: "Combos & Plans",
         featured: false,
-        desc: "Try our favorites together: 1 Tigernut, 1 Zobo, 1 Yogurt, and 1 Fresh Juice or Smoothie bottle.",
+        desc: "Four 500ml bottles: 1 Tigernut, 1 Zobo, 1 Special Drinking Yogurt, plus 1 Fresh Juice or 1 Smoothie.",
         tags: [{ text: "Contains Dairy (Yogurt)", type: "allergen" }, { text: "Keep Chilled", type: "chilled" }],
-        variants: ["4 × 500ml Pack"],
+        variants: ["With Fresh Juice", "With Smoothie"],
         bg: "linear-gradient(135deg, #f5e6e8, #f3ecdf)",
         art: "sampler",
         image: "images/drink-sampler.JPEG"
@@ -2480,7 +2493,20 @@
     let cart = JSON.parse(localStorage.getItem(LS_CART_KEY) || "[]");
     let customPrices = JSON.parse(localStorage.getItem(LS_PRICES_KEY) || "null");
 
+    // Packs priced as the total of their bottles, so they follow any price change to those bottles
+    const BUNDLES = {
+      "drink-sampler|With Fresh Juice": [["tigernut-drink", "500ml Bottle"], ["zobo-drink", "500ml Bottle"], ["creamy-yogurt", "Special (500ml)"], ["fresh-juice", "Watermelon (500ml)"]],
+      "drink-sampler|With Smoothie": [["tigernut-drink", "500ml Bottle"], ["zobo-drink", "500ml Bottle"], ["creamy-yogurt", "Special (500ml)"], ["fruit-smoothie", "Banana Smoothie (500ml)"]]
+    };
+
     function getPrice(itemId, variant) {
+      const key = itemId + "|" + variant; // a price saved on the admin page wins
+      if (livePrices[key] > 0) return livePrices[key];
+      if (BUNDLES[key]) {
+        const parts = BUNDLES[key].map(([id, v]) => getPrice(id, v));
+        return parts.every(p => p !== null) ? parts.reduce((sum, p) => sum + p, 0) : null;
+      }
+      if (key in livePrices) return null;
       if (customPrices && customPrices[itemId] && typeof customPrices[itemId][variant] === "number") {
         return customPrices[itemId][variant];
       }
@@ -2660,7 +2686,7 @@
       const outside = outsideAkure();
       const days = [];
       for (let i = 0; i <= DAYS_AHEAD; i++) {
-        const states = SLOTS.map(s => slotState(s, i, now, outside));
+        const states = SLOTS.map(s => shopClosedOn(i) ? { ok: false, cls: "closed", badge: "Closed", detail: "Not taking orders" } : slotState(s, i, now, outside));
         days.push({ offset: i, ymd: SITE_CFG.addDaysYMD(now.ymd, i), states, anyOk: states.some(x => x.ok) });
       }
       const day = days.find(d => d.ymd === schedule.date && d.anyOk) || days.find(d => d.anyOk) || days[0];
@@ -2756,6 +2782,77 @@
       return imageSearches[path];
     }
 
+    /* ---------- Prices and open/closed status managed in admin.html ---------- */
+    let livePrices = {};
+    let shop = { mode: "open", closed_on: null, note: "" };
+
+    function todayInAkure() {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    }
+
+    function shopMode() {
+      // "Closed today" reopens by itself the next day
+      if (shop.mode === "closed_today" && shop.closed_on !== todayInAkure()) return "open";
+      return shop.mode;
+    }
+
+    function shopClosedOn(dayOffset) {
+      return shopMode() === "paused" || (shopMode() === "closed_today" && dayOffset === 0);
+    }
+
+    function applyShopStatus() {
+      const mode = shopMode();
+      const banner = document.getElementById("shopBanner");
+      const text = mode === "paused" ? "We are not taking orders right now. Please check back soon."
+        : mode === "closed_today" ? "We are closed today. You can still order for another day." : "";
+      banner.textContent = text && shop.note ? text + " " + shop.note : text;
+      banner.hidden = !text;
+      renderSchedule();
+    }
+
+    function redrawMenuKeepingChoices() {
+      const chosen = {};
+      document.querySelectorAll(".product-card").forEach(card => {
+        const sel = card.querySelector(".variant-select");
+        if (sel) chosen[card.dataset.id] = sel.value;
+      });
+      renderMenu();
+      document.querySelectorAll(".product-card").forEach(card => {
+        const sel = card.querySelector(".variant-select");
+        if (sel && chosen[card.dataset.id]) {
+          sel.value = chosen[card.dataset.id];
+          sel.dispatchEvent(new Event("change"));
+        }
+      });
+    }
+
+    async function loadShopData() {
+      if (!SB.url || !SB.anonKey) return;
+      const get = async path => {
+        try {
+          const res = await fetch(SB.url + "/rest/v1/" + path, { headers: { apikey: SB.anonKey }, cache: "no-store" });
+          return res.ok ? await res.json() : null;
+        } catch (e) { return null; }
+      };
+      const [prices, status] = await Promise.all([
+        get("menu_prices?select=item_id,variant,price&order=item_id,variant"),
+        get("shop_status?select=mode,closed_on,note&id=eq.1")
+      ]);
+      if (prices) {
+        const next = {};
+        prices.forEach(r => { next[r.item_id + "|" + r.variant] = r.price; });
+        if (JSON.stringify(next) !== JSON.stringify(livePrices)) {
+          livePrices = next;
+          redrawMenuKeepingChoices();
+          updateCartUI();
+        }
+      }
+      if (status) {
+        shop = status[0] || { mode: "open" };
+        applyShopStatus();
+      }
+    }
+
     function initHero() {
       document.getElementById("yearNow").textContent = new Date().getFullYear();
       if (STORE_CONFIG.heroBannerImage) {
@@ -2813,7 +2910,7 @@
         const priceVal = getPrice(item.id, defaultVar);
         const priceHtml = priceVal !== null
           ? formatMoney(priceVal)
-          : `<span class="price-tbd">Price TBD</span>`;
+          : `<span class="price-tbd">Price on request</span>`;
 
         const mediaHtml = item.image
           ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />`
@@ -2887,7 +2984,7 @@
           const p = getPrice(id, sel.value);
           document.getElementById(`price-${id}`).innerHTML = p !== null
             ? formatMoney(p)
-            : `<span class="price-tbd">Price TBD</span>`;
+            : `<span class="price-tbd">Price on request</span>`;
         });
       });
 
@@ -3024,7 +3121,7 @@
       if (pricedSubtotal > 0 && !hasUnpriced) {
         subEl.textContent = formatMoney(pricedSubtotal);
       } else if (pricedSubtotal > 0 && hasUnpriced) {
-        subEl.textContent = `${formatMoney(pricedSubtotal)} + TBD items`;
+        subEl.textContent = `${formatMoney(pricedSubtotal)} + items on request`;
       } else {
         subEl.textContent = "Confirm on WhatsApp";
       }
@@ -3039,7 +3136,7 @@
       if (pricedSubtotal > 0 && !hasUnpriced && (fulfillmentMode === "Pickup" || deliveryFee !== null)) {
         grandEl.textContent = formatMoney(pricedSubtotal + (deliveryFee || 0));
       } else if (pricedSubtotal > 0) {
-        grandEl.textContent = `${formatMoney(pricedSubtotal + (deliveryFee || 0))} + TBD`;
+        grandEl.textContent = `${formatMoney(pricedSubtotal + (deliveryFee || 0))} + on request`;
       } else {
         grandEl.textContent = "To be confirmed";
       }
@@ -3057,7 +3154,7 @@
       ];
       cart.forEach(c => {
         const p = getPrice(c.id, c.variant);
-        const priceTxt = p !== null ? ` (${formatMoney(p * c.qty)})` : " (Price TBD)";
+        const priceTxt = p !== null ? ` (${formatMoney(p * c.qty)})` : " (Price on request)";
         lines.push(`• ${c.qty}x ${c.name} — ${c.variant}${priceTxt}`);
       });
 
@@ -3140,6 +3237,10 @@
       if (fulfillmentMode === "Delivery" && !addr) {
         showToast("Please enter your street or landmark.");
         document.getElementById("custAddress").focus();
+        return;
+      }
+      if (shopMode() === "paused") {
+        showToast("Sorry, we are not taking orders right now.");
         return;
       }
       const sched = validateSchedule();
@@ -3269,8 +3370,10 @@
     renderSchedule();
     setInterval(renderSchedule, 60000);
     loadStock();
+    loadShopData();
     setInterval(loadStock, 60000);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) loadStock(); });
+    setInterval(loadShopData, 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadStock(); loadShopData(); } });
   </script>
 </body>
 </html>

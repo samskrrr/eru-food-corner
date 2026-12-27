@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Stock Control | Eru Food Corner</title>
+<title>Shop Admin | Eru Food Corner</title>
 <style>
   :root { --burgundy:#6e1a21; --bg:#f8f6f3; --card:#fff; --ink:#241819; --muted:#6b5a5b; --line:#e6dcd8;
           --green:#2f7d4a; --amber:#b86a00; --red:#b3261e; box-sizing:border-box; }
@@ -33,13 +33,26 @@
   #toast { position:fixed; left:50%; bottom:max(20px,env(safe-area-inset-bottom)); transform:translateX(-50%); background:#241819; color:#fff;
            padding:10px 18px; border-radius:999px; font-size:.92rem; opacity:0; pointer-events:none; transition:opacity .2s; max-width:calc(100vw - 32px); text-align:center; }
   #toast.show { opacity:1; }
+  .tabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:18px 0 6px; }
+  .tabs button { padding:11px; border:1.5px solid var(--burgundy); border-radius:10px; background:#fff; color:var(--burgundy); font-weight:700; }
+  .tabs button[aria-pressed="true"] { background:var(--burgundy); color:#fff; }
+  #shopSeg button[aria-pressed="true"][data-m="open"] { background:var(--green); border-color:var(--green); color:#fff; }
+  #shopSeg button[aria-pressed="true"][data-m="closed_today"] { background:var(--amber); border-color:var(--amber); color:#fff; }
+  #shopSeg button[aria-pressed="true"][data-m="paused"] { background:var(--red); border-color:var(--red); color:#fff; }
+  .price-row { display:grid; grid-template-columns:1fr 120px; gap:10px; align-items:center; padding:6px 0; border-top:1px solid var(--line); }
+  .price-row label { margin:0; font-weight:500; font-size:.9rem; }
+  .price-row input { padding:9px; text-align:right; }
+  .price-row input.changed { border-color:var(--amber); background:#fff7e8; }
+  .savebar { position:sticky; bottom:max(10px,env(safe-area-inset-bottom)); padding-top:8px; }
+  .savebar .primary:disabled { opacity:.55; }
+  .warn { border-color:var(--amber); margin-top:12px; }
   [hidden] { display:none !important; }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <h1>Stock control</h1>
+    <h1>Shop admin</h1>
     <button id="signOut" class="ghost" type="button" hidden>Sign out</button>
   </header>
 
@@ -60,9 +73,36 @@
   </section>
 
   <section id="appView" hidden>
-    <p class="hint">Tap a status to update the website. Customers see the change within a minute.</p>
-    <button id="allAvailable" class="ghost" type="button">Mark everything available</button>
-    <div id="list"></div>
+    <div class="card warn" id="updateNotice" hidden>To edit prices and close the shop, run <code>supabase-update.sql</code> once in Supabase, then reload this page.</div>
+
+    <div class="card" id="shopCard">
+      <div class="name">Is the shop open?</div>
+      <div class="seg" id="shopSeg">
+        <button type="button" data-m="open">Open</button>
+        <button type="button" data-m="closed_today">Closed today</button>
+        <button type="button" data-m="paused">Pause orders</button>
+      </div>
+      <label for="shopNote">Message to customers (optional)</label>
+      <input id="shopNote" type="text" maxlength="140" placeholder="e.g. Back on Monday">
+      <p class="hint" style="margin:8px 0 0">Type the message first, then tap a button. "Closed today" reopens by itself tomorrow.</p>
+    </div>
+
+    <div class="tabs">
+      <button type="button" id="tabStock" aria-pressed="true">Stock</button>
+      <button type="button" id="tabPrices" aria-pressed="false">Prices</button>
+    </div>
+
+    <div id="stockView">
+      <p class="hint">Tap a status to update the website. Customers see the change within a minute.</p>
+      <button id="allAvailable" class="ghost" type="button">Mark everything available</button>
+      <div id="list"></div>
+    </div>
+
+    <div id="pricesView" hidden>
+      <p class="hint">Prices are in naira. Leave a box empty to show "Price on request".</p>
+      <div id="priceList"></div>
+      <div class="savebar"><button class="primary" type="button" id="savePrices" disabled>Save price changes</button></div>
+    </div>
   </section>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -70,7 +110,7 @@
 <script src="supabase-config.js"></script>
 <script>
 const CFG = window.SUPABASE_CONFIG || {};
-const ITEMS = [{"id": "rice-plantain-chicken", "name": "Rice, Plantain & Chicken Bowl", "cat": "Healthy Rice"}, {"id": "veg-coconut-rice", "name": "Vegetable / Coconut Rice Bowl", "cat": "Healthy Rice"}, {"id": "ofada-rice", "name": "Ofada Rice & Light Stew", "cat": "Healthy Rice"}, {"id": "afang-soup", "name": "Afang Soup", "cat": "Soups"}, {"id": "efo-riro", "name": "Efo Riro (Vegetable Soup)", "cat": "Soups"}, {"id": "okra-soup", "name": "Fresh Okra Soup", "cat": "Soups"}, {"id": "yogurt-granola-bowl", "name": "Yogurt, Fruit & Granola Bowl", "cat": "Side Dishes"}, {"id": "garden-salad", "name": "Fresh Garden Salad / Coleslaw", "cat": "Side Dishes"}, {"id": "plantain-moimoi", "name": "Sweet Plantain & Moi-Moi", "cat": "Side Dishes"}, {"id": "tigernut-drink", "name": "Tigernut Drink", "cat": "Chilled Drinks"}, {"id": "zobo-drink", "name": "Zobo Drink", "cat": "Chilled Drinks"}, {"id": "creamy-yogurt", "name": "Drinking Yogurt", "cat": "Chilled Drinks"}, {"id": "greek-yogurt-vanilla", "name": "Greek Yogurt (Vanilla)", "cat": "Chilled Drinks"}, {"id": "greek-yogurt-strawberry", "name": "Greek Yogurt (Strawberry)", "cat": "Chilled Drinks"}, {"id": "greek-yogurt-chocolate", "name": "Greek Yogurt (Chocolate)", "cat": "Chilled Drinks"}, {"id": "fresh-juice", "name": "Fresh Juice (Watermelon, Pineapple & more)", "cat": "Chilled Drinks"}, {"id": "fruit-smoothie", "name": "Healthy Fruit Smoothies", "cat": "Chilled Drinks"}, {"id": "lunch-combo", "name": "Healthy Lunch Box Combo", "cat": "Combos & Plans"}, {"id": "drink-sampler", "name": "4-Bottle Drink Sampler Pack", "cat": "Combos & Plans"}, {"id": "weekly-plan", "name": "Weekly Healthy Meal Plan", "cat": "Combos & Plans"}];
+const ITEMS = [{"id": "tigernut-drink", "name": "Tigernut Drink", "cat": "Chilled Drinks", "variants": [["250ml Bottle", 1500], ["500ml Bottle", 3000]]}, {"id": "zobo-drink", "name": "Zobo Drink", "cat": "Chilled Drinks", "variants": [["250ml Bottle", 1000], ["500ml Bottle", 2000]]}, {"id": "creamy-yogurt", "name": "Drinking Yogurt", "cat": "Chilled Drinks", "variants": [["Plain (500ml)", 2500], ["Special (500ml)", 4500]]}, {"id": "greek-yogurt-vanilla", "name": "Greek Yogurt (Vanilla)", "cat": "Chilled Drinks", "variants": [["Sweetened · 500ml", 4500], ["Sweetened · 1 Litre", 9000], ["Unsweetened · 500ml", 4500], ["Unsweetened · 1 Litre", 9000]]}, {"id": "greek-yogurt-strawberry", "name": "Greek Yogurt (Strawberry)", "cat": "Chilled Drinks", "variants": [["Sweetened · 500ml", 4500], ["Sweetened · 1 Litre", 9000], ["Unsweetened · 500ml", 4500], ["Unsweetened · 1 Litre", 9000]]}, {"id": "greek-yogurt-chocolate", "name": "Greek Yogurt (Chocolate)", "cat": "Chilled Drinks", "variants": [["Sweetened, with chocolate chips · 500ml", 5500], ["Sweetened, with chocolate chips · 1 Litre", 11000], ["Sweetened, without chocolate chips · 500ml", 4500], ["Sweetened, without chocolate chips · 1 Litre", 9000], ["Unsweetened, with chocolate chips · 500ml", 5500], ["Unsweetened, with chocolate chips · 1 Litre", 11000], ["Unsweetened, without chocolate chips · 500ml", 4500], ["Unsweetened, without chocolate chips · 1 Litre", 9000]]}, {"id": "fresh-juice", "name": "Fresh Juice (Watermelon, Pineapple & more)", "cat": "Chilled Drinks", "variants": [["Watermelon (500ml)", 3500], ["Pineapple (500ml)", 3500], ["Mixed Fruit (500ml)", 3500]]}, {"id": "fruit-smoothie", "name": "Healthy Fruit Smoothies", "cat": "Chilled Drinks", "variants": [["Protein Shake (500ml)", 4500], ["Banana Smoothie (500ml)", 4500], ["Mixed Fruit Smoothie (500ml)", 4500]]}, {"id": "lunch-combo", "name": "Healthy Lunch Box Combo", "cat": "Combos & Plans", "variants": [["Meal + 500ml Drink", null]]}, {"id": "drink-sampler", "name": "4-Bottle Drink Sampler Pack", "cat": "Combos & Plans", "variants": [["With Fresh Juice", null], ["With Smoothie", null]]}, {"id": "weekly-plan", "name": "Weekly Healthy Meal Plan", "cat": "Combos & Plans", "variants": [["5 Weekday Lunches", null], ["5 Lunches + 5 Drinks", null]]}, {"id": "rice-plantain-chicken", "name": "Rice, Plantain & Chicken Bowl", "cat": "Healthy Rice", "variants": [["Regular Bowl", null], ["Large Bowl", null]]}, {"id": "veg-coconut-rice", "name": "Vegetable / Coconut Rice Bowl", "cat": "Healthy Rice", "variants": [["Regular Bowl", null], ["Large Bowl", null]]}, {"id": "ofada-rice", "name": "Ofada Rice & Light Stew", "cat": "Healthy Rice", "variants": [["Regular Bowl", null], ["Large Bowl", null]]}, {"id": "afang-soup", "name": "Afang Soup", "cat": "Soups", "variants": [["Single Bowl", null], ["1 Litre Bowl", null], ["2 Litre Bowl", null]]}, {"id": "efo-riro", "name": "Efo Riro (Vegetable Soup)", "cat": "Soups", "variants": [["Single Bowl", null], ["1 Litre Bowl", null], ["2 Litre Bowl", null]]}, {"id": "okra-soup", "name": "Fresh Okra Soup", "cat": "Soups", "variants": [["Single Bowl", null], ["1 Litre Bowl", null], ["2 Litre Bowl", null]]}, {"id": "yogurt-granola-bowl", "name": "Yogurt, Fruit & Granola Bowl", "cat": "Side Dishes", "variants": [["Standard Bowl", null], ["Large Bowl", null]]}, {"id": "garden-salad", "name": "Fresh Garden Salad / Coleslaw", "cat": "Side Dishes", "variants": [["Single Pack", null], ["Large Pack", null]]}, {"id": "plantain-moimoi", "name": "Sweet Plantain & Moi-Moi", "cat": "Side Dishes", "variants": [["Plantain Side", null], ["Moi-Moi Wrap", null], ["Plantain + Moi-Moi", null]]}];
 const STATUSES = [["available", "Available"], ["limited", "Few left"], ["sold_out", "Sold out"]];
 const SKEY = "eru_admin_session";
 const $ = id => document.getElementById(id);
@@ -190,7 +230,7 @@ async function showApp() {
   $("appView").hidden = false;
   $("signOut").hidden = false;
   render();
-  try { await loadStock(); } catch (e) { signOut(); }
+  try { await loadStock(); if (session) await loadShopAndPrices(); } catch (e) { signOut(); }
 }
 
 $("loginForm").addEventListener("submit", async e => {
@@ -229,6 +269,140 @@ $("allAvailable").addEventListener("click", async () => {
     toast(e.message);
   }
 });
+
+/* ---------- shop open/closed ---------- */
+let shop = { mode: "open", closed_on: null, note: "" };
+let prices = {};   // saved in the database
+let edits = {};    // typed but not yet saved
+
+function todayInAkure() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+}
+
+function renderShop() {
+  const mode = shop.mode === "closed_today" && shop.closed_on !== todayInAkure() ? "open" : shop.mode;
+  document.querySelectorAll("#shopSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === mode));
+  $("shopNote").value = shop.note || "";
+}
+
+document.querySelectorAll("#shopSeg button").forEach(b => b.addEventListener("click", async () => {
+  const next = { id: 1, mode: b.dataset.m, closed_on: b.dataset.m === "closed_today" ? todayInAkure() : null,
+                 note: b.dataset.m === "open" ? "" : $("shopNote").value.trim(), updated_at: new Date().toISOString() };
+  try {
+    const r = await api("/rest/v1/shop_status?on_conflict=id", {
+      method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify([next])
+    });
+    if (r.status === 401 || r.status === 403) { signOut(); return; }
+    if (!r.ok) throw new Error();
+    shop = next;
+    renderShop();
+    toast(next.mode === "open" ? "Shop is open" : next.mode === "paused" ? "Orders paused" : "Closed for today");
+  } catch (e) { toast("Could not save. Check your connection."); }
+}));
+
+/* ---------- prices ---------- */
+function savedPrice(id, variant, fallback) {
+  const key = id + "|" + variant;
+  return key in prices ? prices[key] : fallback;
+}
+
+function renderPrices() {
+  const list = $("priceList");
+  list.innerHTML = "";
+  let lastCat = "", n = 0;
+  ITEMS.forEach(item => {
+    if (item.cat !== lastCat) {
+      lastCat = item.cat;
+      const h = document.createElement("h2");
+      h.textContent = item.cat;
+      list.appendChild(h);
+    }
+    const row = document.createElement("div");
+    row.className = "row";
+    const name = document.createElement("div");
+    name.className = "name";
+    name.textContent = item.name;
+    row.appendChild(name);
+    item.variants.forEach(([variant, fallback]) => {
+      const key = item.id + "|" + variant;
+      const line = document.createElement("div");
+      line.className = "price-row";
+      const label = document.createElement("label");
+      label.textContent = variant;
+      label.htmlFor = "price" + (++n);
+      const input = document.createElement("input");
+      input.id = "price" + n;
+      input.type = "text";
+      input.inputMode = "numeric";
+      input.placeholder = item.id === "drink-sampler" ? "Auto total" : "On request";
+      const saved = savedPrice(item.id, variant, fallback);
+      input.value = key in edits ? (edits[key].price ?? "") : (saved ?? "");
+      input.classList.toggle("changed", key in edits);
+      input.addEventListener("input", () => {
+        const digits = input.value.replace(/[^0-9]/g, "").slice(0, 7);
+        input.value = digits;
+        const value = digits ? Number(digits) : null;
+        if (value === savedPrice(item.id, variant, fallback)) delete edits[key];
+        else edits[key] = { item_id: item.id, variant, price: value };
+        input.classList.toggle("changed", key in edits);
+        updateSaveButton();
+      });
+      line.append(label, input);
+      row.appendChild(line);
+    });
+    list.appendChild(row);
+  });
+  updateSaveButton();
+}
+
+function updateSaveButton() {
+  const count = Object.keys(edits).length;
+  $("savePrices").disabled = !count;
+  $("savePrices").textContent = count ? "Save " + count + " price change" + (count > 1 ? "s" : "") : "Save price changes";
+}
+
+$("savePrices").addEventListener("click", async () => {
+  const rows = Object.values(edits).map(x => Object.assign({ updated_at: new Date().toISOString() }, x));
+  if (!rows.length) return;
+  $("savePrices").disabled = true;
+  try {
+    const r = await api("/rest/v1/menu_prices?on_conflict=item_id,variant", {
+      method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(rows)
+    });
+    if (r.status === 401 || r.status === 403) { signOut(); return; }
+    if (!r.ok) throw new Error();
+    rows.forEach(x => { prices[x.item_id + "|" + x.variant] = x.price; });
+    edits = {};
+    renderPrices();
+    toast("Prices saved");
+  } catch (e) { updateSaveButton(); toast("Could not save. Check your connection."); }
+});
+
+async function loadShopAndPrices() {
+  const [p, st] = await Promise.all([
+    api("/rest/v1/menu_prices?select=item_id,variant,price"),
+    api("/rest/v1/shop_status?select=mode,closed_on,note&id=eq.1")
+  ]);
+  const ready = p.ok && st.ok;
+  $("updateNotice").hidden = ready;
+  $("shopCard").hidden = !ready;
+  $("tabPrices").disabled = !ready;
+  if (!ready) return;
+  prices = {};
+  (await p.json()).forEach(x => { prices[x.item_id + "|" + x.variant] = x.price; });
+  shop = (await st.json())[0] || shop;
+  renderShop();
+  renderPrices();
+}
+
+function showTab(which) {
+  $("stockView").hidden = which !== "stock";
+  $("pricesView").hidden = which !== "prices";
+  $("tabStock").setAttribute("aria-pressed", which === "stock");
+  $("tabPrices").setAttribute("aria-pressed", which === "prices");
+}
+$("tabStock").addEventListener("click", () => showTab("stock"));
+$("tabPrices").addEventListener("click", () => showTab("prices"));
 
 (function start() {
   if (!CFG.url || !CFG.anonKey) { $("setupView").hidden = false; return; }
