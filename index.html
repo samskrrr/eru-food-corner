@@ -1550,6 +1550,18 @@
     .variant-chosen { font-size: 0.8rem; color: var(--text-muted); margin-top: 6px; line-height: 1.4; }
     .shop-banner { background: #3b2a2c; color: #fff; text-align: center; font-weight: 600; font-size: 0.92rem; padding: 10px 16px; }
     .shop-banner[hidden] { display: none; }
+    .narrow { max-width: 820px; }
+    .extra-title { font-family: var(--font-display); font-weight: 400; color: var(--burgundy); font-size: clamp(1.7rem, 5vw, 2.3rem); margin-bottom: 14px; }
+    .extra-sub { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 10px; padding: 0 16px; }
+    .faq-item summary { cursor: pointer; font-weight: 700; padding: 14px 0; }
+    .faq-item p { color: var(--text-muted); padding-bottom: 14px; }
+    .faq-item a { color: var(--burgundy); text-decoration: underline; }
+    .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; margin-bottom: 24px; }
+    .review-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; overflow-wrap: anywhere; }
+    .review-stars { color: #b86a00; letter-spacing: 2px; }
+    .review-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; }
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; }
   </style>
 </head>
 <body>
@@ -1581,6 +1593,7 @@
         <li><a href="#why-us">Why Us</a></li>
         <li><a href="#delivery">Delivery</a></li>
         <li><a href="#catering">Bulk Orders</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
@@ -1601,6 +1614,8 @@
       <a href="#why-us">Why Us</a>
       <a href="#delivery">Delivery Areas</a>
       <a href="#catering">Bulk &amp; Event Orders</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </div>
   </header>
@@ -1924,7 +1939,40 @@
         </div>
       </div>
     </section>
-  </main>
+      <section class="section section-alt" id="reviews" hidden>
+      <div class="container narrow">
+        <h2 class="extra-title">What customers say</h2>
+        <p class="extra-sub" id="reviewSummary"></p>
+        <div class="review-grid" id="reviewList"></div>
+        <form class="review-form" id="reviewForm">
+          <h3>Leave a review</h3>
+          <div class="field"><label for="revName">Your name</label><input id="revName" maxlength="40" required autocomplete="name" /></div>
+          <div class="field"><label for="revRating">Rating</label>
+            <select id="revRating"><option value="5">★★★★★ Excellent</option><option value="4">★★★★☆ Good</option><option value="3">★★★☆☆ Okay</option><option value="2">★★☆☆☆ Poor</option><option value="1">★☆☆☆☆ Bad</option></select></div>
+          <div class="field"><label for="revText">Your review</label><textarea id="revText" minlength="5" maxlength="400" required></textarea></div>
+          <input type="text" id="revWebsite" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
+          <button type="submit" class="btn btn-primary" id="revBtn">Send review</button>
+          <p class="extra-sub" style="margin:10px 0 0">Your name and review are shown on this site after we check them.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container narrow">
+        <h2 class="extra-title">Frequently asked questions</h2>
+          <details class="faq-item"><summary>How do I order?</summary><p>Add items to your cart, choose delivery or pickup and a time slot, then tap Send Order on WhatsApp. Your order is confirmed once we reply with availability, the final price and payment details.</p></details>
+          <details class="faq-item"><summary>How do I pay?</summary><p>By bank transfer, using the account details we share with you in the WhatsApp chat.</p></details>
+          <details class="faq-item"><summary>Why do some meals say “Price on request”?</summary><p>The price depends on what you choose. We tell you the price on WhatsApp, and you pay only after you agree to it.</p></details>
+          <details class="faq-item"><summary>Where do you deliver, and what does it cost?</summary><p>Fees for each Akure area are listed under <a href="#delivery">Delivery</a>. Ondo Town, Owo and other Ondo State areas are sent by scheduled delivery or waybill with at least 24 hours’ notice.</p></details>
+          <details class="faq-item"><summary>When can I get my order?</summary><p>We are open 8AM to 8PM every day. Pick a <a href="#time-slots">time slot</a>; same-day slots close at their cut-off times.</p></details>
+          <details class="faq-item"><summary>Can I change or cancel my order?</summary><p>Yes, if you message us at least 2 hours before your slot and before we start preparing it. Bulk and event orders need 48 hours. See our <a href="refund-policy.html">Refund Policy</a>.</p></details>
+          <details class="faq-item"><summary>What if something is wrong with my order?</summary><p>Message us on WhatsApp with a photo or video within 2 hours of delivery.</p></details>
+          <details class="faq-item"><summary>I have an allergy. What should I do?</summary><p>Tell us in the order notes before you order, and check our <a href="allergens-food-safety.html">Allergens &amp; Food Safety</a> page.</p></details>
+          <details class="faq-item"><summary>Do you handle events and bulk orders?</summary><p>Yes. Send us the details through the <a href="#catering">Bulk &amp; Event form</a>.</p></details>
+      </div>
+    </section>
+
+</main>
 
   <!-- Footer -->
   <footer id="contact">
@@ -1942,6 +1990,7 @@
           <h4>Quick Links</h4>
           <ul>
             <li><a href="#menu">Full Menu</a></li>
+            <li><a href="#faq">FAQ &amp; Reviews</a></li>
             <li><a href="#why-us">Freshness &amp; Storage</a></li>
             <li><a href="#delivery">Delivery Areas</a></li>
             <li><a href="#time-slots">Delivery Time Slots</a></li>
@@ -1998,7 +2047,11 @@
 
         <div class="field">
           <label for="custName">Your Name *</label>
-          <input type="text" id="custName" placeholder="Full name" />
+          <input type="text" id="custName" autocomplete="name" maxlength="80" placeholder="Full name" />
+        </div>
+        <div class="field">
+          <label for="custPhone" id="custPhoneLabel">Phone Number *</label>
+          <input type="tel" id="custPhone" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="e.g. 0803 123 4567" />
         </div>
 
         <div class="field" id="zoneFieldWrap">
@@ -2008,7 +2061,7 @@
 
         <div class="field" id="addressFieldWrap">
           <label for="custAddress">Street / Landmark *</label>
-          <input type="text" id="custAddress" placeholder="e.g. Beside First Bank, Alagbaka" />
+          <input type="text" id="custAddress" maxlength="200" placeholder="e.g. Beside First Bank, Alagbaka" />
         </div>
 
         <div class="field" id="schedFields">
@@ -2022,7 +2075,7 @@
 
         <div class="field">
           <label for="custNote">Special Notes (Spice level, sugar preference, allergies)</label>
-          <textarea id="custNote" placeholder="e.g. Light pepper, unsweetened zobo, no dairy"></textarea>
+          <textarea id="custNote" maxlength="500" placeholder="e.g. Light pepper, unsweetened zobo, no dairy"></textarea>
         </div>
       </div>
     </div>
@@ -2046,7 +2099,7 @@
       <button type="button" class="btn btn-outline btn-sm" id="copyOrderBtn" style="width:100%;">
         Copy Order Summary
       </button>
-      <p class="terms-note">By sending your order you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms</a>, <a href="refund-policy.html" target="_blank" rel="noopener">Refund Policy</a> and <a href="delivery-policy.html" target="_blank" rel="noopener">Delivery Policy</a>.</p>
+      <p class="terms-note">By sending your order you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms</a>, <a href="refund-policy.html" target="_blank" rel="noopener">Refund Policy</a> and <a href="delivery-policy.html" target="_blank" rel="noopener">Delivery Policy</a>. We keep a record of your order to prepare and deliver it (see our <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>).</p>
     </div>
   </aside>
 
@@ -2853,6 +2906,79 @@
       }
     }
 
+    /* ---------- Order records (seen only on the admin page) ---------- */
+    function saveOrderRecord() {
+      if (!SB.url || !SB.anonKey) return;
+      const totals = calcTotals();
+      const value = id => document.getElementById(id).value.trim();
+      const delivery = fulfillmentMode === "Delivery";
+      const body = JSON.stringify({
+        customer_name: value("custName").slice(0, 80),
+        phone: value("custPhone").slice(0, 20) || null,
+        fulfillment: fulfillmentMode,
+        area: delivery ? totals.zone.name : null,
+        address: delivery ? value("custAddress").slice(0, 200) : null,
+        slot: SCHEDULE_ON && chosenSlot() ? scheduleSummary().slice(0, 120) : null,
+        notes: value("custNote").slice(0, 500) || null,
+        items: cart.map(c => ({ id: c.id, name: c.name, variant: c.variant, qty: c.qty, price: getPrice(c.id, c.variant) })),
+        total: totals.pricedSubtotal + (delivery ? totals.deliveryFee || 0 : 0),
+        has_unpriced: !!(totals.hasUnpriced || (delivery && totals.deliveryFee === null))
+      });
+      // don't save the same order twice if the button is tapped again
+      try {
+        const last = JSON.parse(localStorage.getItem("eru_last_order") || "null");
+        if (last && last.body === body && Date.now() - last.at < 600000) return;
+        localStorage.setItem("eru_last_order", JSON.stringify({ body, at: Date.now() }));
+      } catch (e) { /* storage unavailable: still save the order */ }
+      const forget = () => { try { localStorage.removeItem("eru_last_order"); } catch (e) {} };
+      fetch(SB.url + "/rest/v1/orders", {
+        method: "POST",
+        keepalive: true,
+        headers: { apikey: SB.anonKey, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body
+      }).then(r => { if (!r.ok) forget(); }).catch(forget);
+    }
+
+    /* ---------- Customer reviews (approved on the admin page) ---------- */
+    async function loadReviews() {
+      if (!SB.url || !SB.anonKey) return;
+      try {
+        const res = await fetch(SB.url + "/rest/v1/reviews?select=name,rating,comment&approved=eq.true&order=created_at.desc&limit=12", { headers: { apikey: SB.anonKey }, cache: "no-store" });
+        if (!res.ok) return; // table not created yet: keep the section hidden
+        const rows = await res.json();
+        document.getElementById("reviews").hidden = false;
+        document.getElementById("reviewSummary").textContent = rows.length ? "Recent reviews from our customers." : "No reviews yet. Be the first to tell us how your order was.";
+        document.getElementById("reviewList").innerHTML = rows.map(r =>
+          `<article class="review-card"><div class="review-stars" aria-label="${Number(r.rating)} out of 5">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</div><p>${escapeHtml(r.comment)}</p><strong>${escapeHtml(r.name)}</strong></article>`
+        ).join("");
+      } catch (e) { /* offline */ }
+    }
+
+    function wireReviews() {
+      document.getElementById("reviewForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const name = document.getElementById("revName").value.trim();
+        const comment = document.getElementById("revText").value.trim();
+        if (document.getElementById("revWebsite").value) return; // spam bot
+        if (!name || comment.length < 5) { showToast("Please add your name and a short review."); return; }
+        const btn = document.getElementById("revBtn");
+        btn.disabled = true;
+        try {
+          const res = await fetch(SB.url + "/rest/v1/reviews", {
+            method: "POST",
+            headers: { apikey: SB.anonKey, "Content-Type": "application/json", Prefer: "return=minimal" },
+            body: JSON.stringify({ name, comment, rating: Number(document.getElementById("revRating").value) })
+          });
+          if (!res.ok) throw new Error();
+          e.target.reset();
+          showToast("Thank you! Your review will appear once we check it.");
+        } catch (err) {
+          showToast("Could not send your review. Please try again.");
+        }
+        btn.disabled = false;
+      });
+    }
+
     function initHero() {
       document.getElementById("yearNow").textContent = new Date().getFullYear();
       if (STORE_CONFIG.heroBannerImage) {
@@ -3167,6 +3293,8 @@
         lines.push(`Delivery Fee: ${deliveryFee !== null ? formatMoney(deliveryFee) : "Please confirm"}`);
       }
       if (name) lines.push(`Name: ${name}`);
+      const phoneNo = document.getElementById("custPhone").value.trim();
+      if (phoneNo) lines.push(`Phone: ${phoneNo}`);
       if (note) lines.push(`Notes: ${note}`);
 
       if (pricedSubtotal > 0 && !hasUnpriced && (fulfillmentMode === "Pickup" || deliveryFee !== null)) {
@@ -3218,6 +3346,7 @@
         document.getElementById("addressFieldWrap").style.display = showAddr ? "block" : "none";
         updateCartUI();
         renderSchedule();
+        document.getElementById("custPhoneLabel").textContent = fulfillmentMode === "Pickup" ? "Phone Number (optional)" : "Phone Number *";
       });
     });
     document.getElementById("custZone").addEventListener("change", () => { updateCartUI(); renderSchedule(); });
@@ -3239,6 +3368,13 @@
         document.getElementById("custAddress").focus();
         return;
       }
+      const phone = document.getElementById("custPhone").value.trim();
+      const phoneNeeded = fulfillmentMode === "Delivery";
+      if ((phoneNeeded || phone) && phone.replace(/\D/g, "").length < 10) {
+        showToast(phoneNeeded && !phone ? "Please enter your phone number for delivery." : "Please check your phone number.");
+        document.getElementById("custPhone").focus();
+        return;
+      }
       if (shopMode() === "paused") {
         showToast("Sorry, we are not taking orders right now.");
         return;
@@ -3255,6 +3391,7 @@
         return;
       }
       const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(buildOrderMessage())}`;
+      saveOrderRecord();
       window.open(url, "_blank", "noopener");
     });
 
@@ -3371,6 +3508,8 @@
     setInterval(renderSchedule, 60000);
     loadStock();
     loadShopData();
+    wireReviews();
+    loadReviews();
     setInterval(loadStock, 60000);
     setInterval(loadShopData, 60000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadStock(); loadShopData(); } });

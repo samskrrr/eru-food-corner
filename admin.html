@@ -33,7 +33,7 @@
   #toast { position:fixed; left:50%; bottom:max(20px,env(safe-area-inset-bottom)); transform:translateX(-50%); background:#241819; color:#fff;
            padding:10px 18px; border-radius:999px; font-size:.92rem; opacity:0; pointer-events:none; transition:opacity .2s; max-width:calc(100vw - 32px); text-align:center; }
   #toast.show { opacity:1; }
-  .tabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:18px 0 6px; }
+  .tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:18px 0 6px; }
   .tabs button { padding:11px; border:1.5px solid var(--burgundy); border-radius:10px; background:#fff; color:var(--burgundy); font-weight:700; }
   .tabs button[aria-pressed="true"] { background:var(--burgundy); color:#fff; }
   #shopSeg button[aria-pressed="true"][data-m="open"] { background:var(--green); border-color:var(--green); color:#fff; }
@@ -46,6 +46,15 @@
   .savebar { position:sticky; bottom:max(10px,env(safe-area-inset-bottom)); padding-top:8px; }
   .savebar .primary:disabled { opacity:.55; }
   .warn { border-color:var(--amber); margin-top:12px; }
+  .tabs button { padding:11px 2px; font-size:.9rem; }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px; }
+  .stat b { display:block; font-size:1.15rem; }
+  .stat span, .small { color:var(--muted); font-size:.85rem; }
+  .row p { margin:4px 0; overflow-wrap:anywhere; }
+  .actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .actions a.ghost { text-decoration:none; }
+  .actions button[aria-pressed="true"] { background:var(--burgundy); border-color:var(--burgundy); color:#fff; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -90,6 +99,8 @@
     <div class="tabs">
       <button type="button" id="tabStock" aria-pressed="true">Stock</button>
       <button type="button" id="tabPrices" aria-pressed="false">Prices</button>
+      <button type="button" id="tabOrders" aria-pressed="false">Orders</button>
+      <button type="button" id="tabReviews" aria-pressed="false">Reviews</button>
     </div>
 
     <div id="stockView">
@@ -102,6 +113,19 @@
       <p class="hint">Prices are in naira. Leave a box empty to show "Price on request".</p>
       <div id="priceList"></div>
       <div class="savebar"><button class="primary" type="button" id="savePrices" disabled>Save price changes</button></div>
+    </div>
+
+    <div id="ordersView" hidden>
+      <p class="hint">Orders are saved when a customer taps Send. Mark each one Confirmed or Cancelled; only confirmed orders count as sales.</p>
+      <button class="ghost" type="button" id="refreshOrders">Refresh</button>
+      <div id="orderStats"></div>
+      <div id="orderList"></div>
+    </div>
+
+    <div id="reviewsView" hidden>
+      <p class="hint">Only reviews you approve appear on the website.</p>
+      <button class="ghost" type="button" id="refreshReviews">Refresh</button>
+      <div id="reviewAdminList"></div>
     </div>
   </section>
 </main>
@@ -395,14 +419,146 @@ async function loadShopAndPrices() {
   renderPrices();
 }
 
+const TABS = { stock: ["tabStock", "stockView"], prices: ["tabPrices", "pricesView"], orders: ["tabOrders", "ordersView"], reviews: ["tabReviews", "reviewsView"] };
 function showTab(which) {
-  $("stockView").hidden = which !== "stock";
-  $("pricesView").hidden = which !== "prices";
-  $("tabStock").setAttribute("aria-pressed", which === "stock");
-  $("tabPrices").setAttribute("aria-pressed", which === "prices");
+  Object.entries(TABS).forEach(([key, [tab, view]]) => {
+    $(view).hidden = key !== which;
+    $(tab).setAttribute("aria-pressed", key === which);
+  });
+  if (which === "orders") loadOrders();
+  if (which === "reviews") loadReviewsAdmin();
 }
-$("tabStock").addEventListener("click", () => showTab("stock"));
-$("tabPrices").addEventListener("click", () => showTab("prices"));
+Object.entries(TABS).forEach(([key, [tab]]) => $(tab).addEventListener("click", () => showTab(key)));
+
+/* ---------- orders and reviews (customer text is only ever added as plain text) ---------- */
+let orders = [], reviews = [];
+const naira = n => "₦" + Number(n).toLocaleString("en-NG");
+const lagosDay = d => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos" }).format(d);
+
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined && text !== null) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+
+async function change(table, id, method, data) {
+  const r = await api("/rest/v1/" + table + "?id=eq." + encodeURIComponent(id), { method, headers: { Prefer: "return=minimal" }, body: data ? JSON.stringify(data) : undefined });
+  if (r.status === 401 || r.status === 403) { signOut(); return false; }
+  if (!r.ok) { toast("Could not save. Check your connection."); return false; }
+  return true;
+}
+
+function deleteButton(onConfirm) {
+  const b = el("button", "Delete", "ghost");
+  b.type = "button";
+  b.addEventListener("click", () => {
+    if (b.dataset.armed) return onConfirm();
+    b.dataset.armed = "1";
+    b.textContent = "Tap again to delete";
+    setTimeout(() => { delete b.dataset.armed; b.textContent = "Delete"; }, 4000);
+  });
+  return b;
+}
+
+async function loadList(path, box) {
+  const r = await api(path);
+  if (r.ok) return r.json();
+  box.replaceChildren(el("div", "Run supabase-update-2.sql once in Supabase, then tap Refresh.", "card warn"));
+  return null;
+}
+
+async function loadOrders() {
+  const data = await loadList("/rest/v1/orders?select=*&order=created_at.desc&limit=500", $("orderList"));
+  if (!data) return;
+  orders = data;
+  renderOrders();
+}
+
+function renderOrders() {
+  const confirmed = orders.filter(o => o.status === "confirmed");
+  const since = days => { const from = lagosDay(new Date(Date.now() - (days - 1) * 86400000)); return confirmed.filter(o => lagosDay(new Date(o.created_at)) >= from); };
+  const stats = $("orderStats");
+  stats.replaceChildren();
+  const grid = el("div", null, "stats");
+  [["Today", since(1)], ["Last 7 days", since(7)], ["Last 30 days", since(30)]].forEach(([label, list]) => {
+    const card = el("div", null, "stat");
+    card.append(el("span", label), el("b", naira(list.reduce((t, o) => t + o.total, 0))), el("span", list.length + " confirmed order" + (list.length === 1 ? "" : "s")));
+    grid.appendChild(card);
+  });
+  const waiting = el("div", null, "stat");
+  waiting.append(el("span", "Waiting for you"), el("b", String(orders.filter(o => o.status === "new").length)), el("span", "new orders"));
+  grid.appendChild(waiting);
+  stats.appendChild(grid);
+
+  const sold = {};
+  since(30).forEach(o => (Array.isArray(o.items) ? o.items : []).forEach(i => { const k = i.name + " (" + i.variant + ")"; sold[k] = (sold[k] || 0) + (Number(i.qty) || 0); }));
+  const people = {};
+  confirmed.filter(o => o.phone).forEach(o => { const k = String(o.phone).replace(/\D/g, "").slice(-10); people[k] = people[k] || { name: o.customer_name, phone: o.phone, n: 0 }; people[k].n++; });
+  [["Best sellers (30 days)", Object.entries(sold).sort((x, y) => y[1] - x[1]).slice(0, 5).map(([k, n]) => n + " × " + k)],
+   ["Repeat customers", Object.values(people).filter(p => p.n > 1).sort((x, y) => y.n - x.n).slice(0, 5).map(p => p.name + " · " + p.phone + " · " + p.n + " orders")]
+  ].forEach(([title, lines]) => {
+    stats.appendChild(el("h2", title));
+    const card = el("div", null, "row");
+    (lines.length ? lines : ["Nothing yet"]).forEach(t => card.appendChild(el("p", t)));
+    stats.appendChild(card);
+  });
+
+  const list = $("orderList");
+  list.replaceChildren(el("h2", "Recent orders"));
+  if (!orders.length) list.appendChild(el("p", "No orders saved yet.", "hint"));
+  orders.slice(0, 50).forEach(o => {
+    const row = el("div", null, "row");
+    row.append(el("div", o.customer_name + " · " + (o.total ? naira(o.total) : "price to agree") + (o.has_unpriced && o.total ? " + unpriced items" : ""), "name"),
+      el("p", new Date(o.created_at).toLocaleString("en-GB", { timeZone: "Africa/Lagos", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " · " + (o.phone || "no phone given"), "small"));
+    (Array.isArray(o.items) ? o.items : []).forEach(i => row.appendChild(el("p", i.qty + " × " + i.name + " (" + i.variant + ")")));
+    row.appendChild(el("p", [o.fulfillment, o.area, o.address, o.slot].filter(Boolean).join(" · "), "small"));
+    if (o.notes) row.appendChild(el("p", "Note: " + o.notes, "small"));
+    const actions = el("div", null, "actions");
+    [["new", "New"], ["confirmed", "Confirmed"], ["cancelled", "Cancelled"]].forEach(([val, label]) => {
+      const b = el("button", label, "ghost");
+      b.type = "button";
+      b.setAttribute("aria-pressed", o.status === val);
+      b.addEventListener("click", async () => { if (await change("orders", o.id, "PATCH", { status: val })) { o.status = val; renderOrders(); } });
+      actions.appendChild(b);
+    });
+    const digits = String(o.phone).replace(/\D/g, "");
+    const chat = el("a", "WhatsApp", "ghost");
+    chat.href = "https://wa.me/" + (digits.startsWith("0") ? "234" + digits.slice(1) : digits);
+    chat.target = "_blank";
+    chat.rel = "noopener";
+    if (digits && o.phone) actions.appendChild(chat);
+    actions.append(deleteButton(async () => { if (await change("orders", o.id, "DELETE")) { orders = orders.filter(x => x.id !== o.id); renderOrders(); } }));
+    row.appendChild(actions);
+    list.appendChild(row);
+  });
+}
+
+async function loadReviewsAdmin() {
+  const data = await loadList("/rest/v1/reviews?select=*&order=approved.asc,created_at.desc&limit=200", $("reviewAdminList"));
+  if (!data) return;
+  reviews = data;
+  renderReviews();
+}
+
+function renderReviews() {
+  const list = $("reviewAdminList");
+  list.replaceChildren();
+  if (!reviews.length) list.appendChild(el("p", "No reviews yet.", "hint"));
+  reviews.forEach(v => {
+    const row = el("div", null, "row");
+    row.append(el("div", v.name + " · " + "★".repeat(v.rating), "name"), el("p", v.comment), el("p", v.approved ? "Showing on website" : "Waiting for approval", "small"));
+    const actions = el("div", null, "actions");
+    const b = el("button", v.approved ? "Hide" : "Approve", "ghost");
+    b.type = "button";
+    b.addEventListener("click", async () => { if (await change("reviews", v.id, "PATCH", { approved: !v.approved })) { v.approved = !v.approved; renderReviews(); } });
+    actions.append(b, deleteButton(async () => { if (await change("reviews", v.id, "DELETE")) { reviews = reviews.filter(x => x.id !== v.id); renderReviews(); } }));
+    row.appendChild(actions);
+    list.appendChild(row);
+  });
+}
+$("refreshOrders").addEventListener("click", loadOrders);
+$("refreshReviews").addEventListener("click", loadReviewsAdmin);
 
 (function start() {
   if (!CFG.url || !CFG.anonKey) { $("setupView").hidden = false; return; }

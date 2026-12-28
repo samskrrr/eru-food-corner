@@ -129,7 +129,7 @@
   <ul>
     <li>This website has <strong>no customer account logins, no ad-tracking pixels, and no payment card forms</strong>.</li>
     <li>Your cart items, chosen date, and delivery slot stay strictly on <strong>your own device</strong> using browser <code>localStorage</code> until you tap WhatsApp or clear your cart.</li>
-    <li>We only receive personal details when <strong>you choose to message us on WhatsApp (07036600869)</strong> or call us directly.</li>
+    <li>When you tap <strong>Send Order</strong>, we save your order details in our private order records and you send them to us on WhatsApp. If you leave a review, we store your name and review.</li>
     <li>We never sell or rent customer contact details to third parties.</li>
   </ul>
 </div>
@@ -155,7 +155,7 @@
         <tr>
           <td><strong>Sending an order on WhatsApp</strong></td>
           <td>Your name, phone number (via WhatsApp), Akure/Ondo area, street/landmark, spice/sugar/allergy notes, and order items.</td>
-          <td>Inside our WhatsApp chat history with <strong>07036600869</strong>, managed under WhatsApp's own privacy terms.</td>
+          <td>Inside our private order records (stored with Supabase) and our WhatsApp chat history with <strong>07036600869</strong>.</td>
         </tr>
         <tr>
           <td><strong>Bulk &amp; catering inquiry form</strong></td>
@@ -191,7 +191,7 @@
   <h2>3. Third-Party Services &amp; External Links</h2>
   <p>To run smoothly and fast, this website interacts with a small set of standard services:</p>
   <ul>
-    <li><strong>Live stock lookup (Supabase):</strong> When you load the main menu, your browser makes a read-only request to fetch item stock status (<em>available</em>, <em>limited</em>, or <em>sold out</em>). <strong>No personal customer information is sent</strong> with this request.</li>
+    <li><strong>Database (Supabase):</strong> Stores stock, prices, order records (name, phone number, delivery details, items and notes) and reviews. Only our signed-in admin can read order records. Reviews are public once we approve them.</li>
     <li><strong>Google Fonts:</strong> The site loads <em>Kaushan Script</em> and <em>Plus Jakarta Sans</em> from Google Fonts, which may process standard technical browser info (such as IP address) under Google's privacy policy.</li>
     <li><strong>WhatsApp (Meta):</strong> Tapping any order, quote, or floating chat button opens WhatsApp (<code>wa.me/2347036600869</code>). Messages sent there are covered by WhatsApp's Terms &amp; Privacy Policy.</li>
     <li><strong>TikTok:</strong> Links to our official page (<strong>@eat.with_eru</strong>) take you off our site to TikTok under TikTok's privacy policy.</li>
@@ -214,7 +214,7 @@
 <section class="content-card" id="retention-rights">
   <h2>5. Data Retention, Security &amp; Your Choices</h2>
   <ul>
-    <li><strong>Retention:</strong> We keep WhatsApp order chats and basic payment records only as long as reasonably needed for customer service, repeat-order convenience, dispute resolution, and accounting requirements.</li>
+    <li><strong>Retention:</strong> We keep order records, reviews, WhatsApp order chats and basic payment records only as long as reasonably needed for customer service, repeat-order convenience, dispute resolution, and accounting requirements.</li>
     <li><strong>Security:</strong> Never send ATM card numbers, PINs, BVNs, or banking passwords in chat. We will only ever share a bank account name/number for incoming order transfers.</li>
     <li><strong>Your rights:</strong> In line with applicable Nigerian data protection principles, you may contact us on WhatsApp (<strong>07036600869</strong>) to request correction of your contact details, ask what information we hold from prior orders, or ask us to delete your chat/contact records where legally permissible (excluding records required for accounting/tax compliance).</li>
   </ul>
