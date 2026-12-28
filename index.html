@@ -1562,6 +1562,11 @@
     .review-stars { color: #b86a00; letter-spacing: 2px; }
     .review-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; }
     .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; }
+    /* Order summary can be minimised to give the form more room */
+    .summary-toggle { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 40px; margin: -8px 0 -4px; background: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 0.88rem; color: var(--burgundy); }
+    .summary-chevron { font-size: 1.1rem; line-height: 1; }
+    .drawer-footer.minimised > :not(.summary-toggle) { display: none !important; }
+    .drawer-footer.minimised .summary-toggle { margin: 0; justify-content: space-between; font-size: 1rem; }
   </style>
 </head>
 <body>
@@ -2080,7 +2085,11 @@
       </div>
     </div>
 
-    <div class="drawer-footer">
+    <div class="drawer-footer" id="drawerFooter">
+      <button type="button" class="summary-toggle" id="summaryToggle" aria-expanded="true">
+        <span id="summaryToggleText">Minimise summary</span>
+        <span class="summary-chevron" aria-hidden="true">▾</span>
+      </button>
       <div class="total-line">
         <span>Items Subtotal</span>
         <strong id="cartSubtotal">Price on request</strong>
@@ -3407,6 +3416,21 @@
         showToast("Could not copy automatically — please use Send on WhatsApp.");
       }
     });
+
+    // Minimise / restore the order summary
+    function updateSummaryToggle() {
+      const footer = document.getElementById("drawerFooter");
+      const min = footer.classList.contains("minimised");
+      const total = document.getElementById("cartGrandTotal").textContent;
+      document.getElementById("summaryToggleText").textContent = min ? "Show summary · Total " + total : "Minimise summary";
+      footer.querySelector(".summary-chevron").textContent = min ? "▴" : "▾";
+      document.getElementById("summaryToggle").setAttribute("aria-expanded", String(!min));
+    }
+    document.getElementById("summaryToggle").addEventListener("click", () => {
+      document.getElementById("drawerFooter").classList.toggle("minimised");
+      updateSummaryToggle();
+    });
+    new MutationObserver(updateSummaryToggle).observe(document.getElementById("cartGrandTotal"), { childList: true, characterData: true, subtree: true });
 
     // Bulk / Catering form
     document.getElementById("catDate").addEventListener("input", e => {
